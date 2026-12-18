@@ -224,8 +224,32 @@ def root_of_unity_table(d):
     return tbl
 
 
+def q_floor_str(q, digits=10):
+    """Exact directed-downward decimal string s satisfying Fraction(s) <= q."""
+    qf = q.lo if isinstance(q, QInterval) else Fraction(q)
+    scale = 10 ** digits
+    scaled = (qf.numerator * scale) // qf.denominator
+    neg = scaled < 0
+    mag = -scaled if neg else scaled
+    s = f"{'-' if neg else ''}{mag // scale}.{mag % scale:0{digits}d}"
+    assert Fraction(s) <= qf, f"Floor violation: {s} > {qf}"
+    return s
+
+
+def q_ceil_str(q, digits=10):
+    """Exact directed-upward decimal string s satisfying Fraction(s) >= q."""
+    qf = q.hi if isinstance(q, QInterval) else Fraction(q)
+    scale = 10 ** digits
+    scaled = -((-qf.numerator * scale) // qf.denominator)
+    neg = scaled < 0
+    mag = -scaled if neg else scaled
+    s = f"{'-' if neg else ''}{mag // scale}.{mag % scale:0{digits}d}"
+    assert Fraction(s) >= qf, f"Ceil violation: {s} < {qf}"
+    return s
+
+
 def iv_to_dec_str(iv, digits=12):
-    """Convert QInterval midpoint to decimal string without float."""
+    """Convert QInterval midpoint to nearest-rounded decimal string without float."""
     mid = (iv.lo + iv.hi) / 2
     neg = mid < 0
     if neg:
@@ -467,11 +491,11 @@ def eval_fejer_pearson_interval(d):
         "L": L,
         "k1": k1,
         "C_AB": str(CAB),
-        "C_AB_dec": iv_to_dec_str(QInterval(CAB), 10),
-        "C_CD_lo": iv_to_dec_str(QInterval(CCD.lo), 10),
-        "C_CD_hi": iv_to_dec_str(QInterval(CCD.hi), 10),
-        "sum_lo": iv_to_dec_str(QInterval(total.lo), 10),
-        "prod_lo": iv_to_dec_str(QInterval(prod.lo), 10),
+        "C_AB_lo": q_floor_str(CAB, 8),
+        "C_CD_lo": q_floor_str(CCD, 8),
+        "C_CD_hi": q_ceil_str(CCD, 8),
+        "sum_lo": q_floor_str(total, 8),
+        "prod_lo": q_floor_str(prod, 8),
     }
 
 
@@ -673,11 +697,11 @@ def verify_theorem_5_small_d(d):
     return {
         "d": d,
         "eps": "1/10000",
-        "S_AB_lo": iv_to_dec_str(QInterval(SAB.lo), 8),
-        "S_CD_lo": iv_to_dec_str(QInterval(SCD.lo), 8),
-        "sum_lo": iv_to_dec_str(QInterval(tot.lo), 8),
-        "sum_hi": iv_to_dec_str(QInterval(tot.hi), 8),
-        "excess_lo": iv_to_dec_str(QInterval(tot.lo - (d + 1)), 8),
+        "S_AB_lo": q_floor_str(SAB, 8),
+        "S_CD_lo": q_floor_str(SCD, 8),
+        "sum_lo": q_floor_str(tot, 8),
+        "sum_hi": q_ceil_str(tot, 8),
+        "excess_lo": q_floor_str(tot.lo - (d + 1), 8),
     }
 
 
@@ -760,7 +784,8 @@ def verify_theorem_5():
     print(f"  PASS: Exact-Q d=4 Dirac-comb flag at eps=1/10000 achieves S_AB+S_CD = {iv_to_dec_str(QInterval(flag_d4), 10)} > 5.49 > 5 (limit 11/2).")
     return {
         "small_d_4_14": certs,
-        "golden_ratio_d15_sum_var_lo": iv_to_dec_str(QInterval(sum_var_lo), 8),
+        "golden_ratio_d15_sum_var_lo": q_floor_str(sum_var_lo, 8),
+        "d4_flag_lo": q_floor_str(flag_d4, 10),
         "d4_flag_exact": iv_to_dec_str(QInterval(flag_d4), 10),
         "d4_flag_fraction": str(flag_d4),
     }

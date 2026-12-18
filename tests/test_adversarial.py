@@ -262,27 +262,47 @@ def test_manuscript_parity_and_style():
     assert "axiom-free" not in tex.lower()
     assert "no axioms" not in tex.lower()
 
-    # Exact rational strings from Layer 1
+    # Exact rational strings from Layer 1 (accepting either a/b or \frac{a}{b})
+    def has_rat(val):
+        if "/" in val:
+            a, b = val.split("/")
+            return (val in tex) or (f"\\frac{{{a}}}{{{b}}}" in tex)
+        return val in tex
+
     for key in ["C_AB", "C_CD", "sum", "prod", "sum_dec", "prod_dec"]:
-        assert zf["theorem_3"]["d3"][key] in tex, f"Missing d3 {key}"
-        assert zf["theorem_3"]["d4"][key] in tex, f"Missing d4 {key}"
-    assert zf["theorem_4"]["d3_rational_sum"] in tex
+        assert has_rat(zf["theorem_3"]["d3"][key]), f"Missing d3 {key}"
+        assert has_rat(zf["theorem_3"]["d4"][key]), f"Missing d4 {key}"
+    assert has_rat(zf["theorem_4"]["d3_rational_sum"])
     assert zf["theorem_5"]["golden_ratio_d15_sum_var_lo"] in tex
+    assert zf["theorem_5"]["d4_flag_lo"] in tex
     assert zf["theorem_5"]["d4_flag_exact"] in tex
     num_flag, den_flag = zf["theorem_5"]["d4_flag_fraction"].split("/")
     assert num_flag in tex and den_flag in tex
 
-    # All 11 Table 3 entries for 4 <= d <= 14 from Layer 1
+    # All 11 Table 4 directed-downward lower bounds for 4 <= d <= 14 (and <= 55-digit value!)
     for item in zf["theorem_5"]["small_d_4_14"]:
+        d = item["d"]
+        hp_d = hp["condprob_upper"][f"d{d}"]
+        assert float(item["S_AB_lo"]) <= float(hp_d["S_AB"])
+        assert float(item["S_CD_lo"]) <= float(hp_d["S_CD"])
+        assert float(item["sum_lo"]) <= float(hp_d["sum"])
+        assert float(item["excess_lo"]) <= float(hp_d["excess"])
         for field in ["S_AB_lo", "S_CD_lo", "sum_lo", "excess_lo"]:
-            assert item[field] in tex, f"Missing d={item['d']} {field}={item[field]}"
+            assert item[field] in tex, f"Missing d={d} {field}={item[field]}"
 
-    # Selected Table 2 Fejer entries from Layer 1
+    # ALL 40 Table 3 directed-downward Fejer lower bounds for 5 <= d <= 44
     fejer_by_d = {it["d"]: it for it in zf["theorem_3"]["fejer_5_44"]}
-    for d in [5, 6, 8, 10, 12, 20, 44]:
+    assert len(fejer_by_d) == 40
+    for d in range(5, 45):
         it = fejer_by_d[d]
-        for field in ["C_AB_dec", "C_CD_lo", "sum_lo", "prod_lo"]:
+        for field in ["C_AB_lo", "C_CD_lo", "sum_lo", "prod_lo"]:
             assert it[field] in tex, f"Missing Fejer d={d} {field}={it[field]}"
+        if f"d{d}" in hp["pearson"]:
+            hp_p = hp["pearson"][f"d{d}"]
+            assert float(it["C_AB_lo"]) <= float(hp_p["C_AB"])
+            assert float(it["C_CD_lo"]) <= float(hp_p["C_CD"])
+            assert float(it["sum_lo"]) <= float(hp_p["sum"])
+            assert float(it["prod_lo"]) <= float(hp_p["prod"])
 
     # Full-rank Layer 2 entries
     assert hp["full_rank"]["pearson_d3_eta001"]["sum"] in tex

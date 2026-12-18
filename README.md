@@ -1,11 +1,13 @@
-# Complete All-Dimension Resolution of the Maccone-Bruss-Macchiavello Complementary Pearson-Correlation and Conditional-Probability Conjectures
+# Dimension-Dependent Resolution of the Maccone-Bruss-Macchiavello Complementary Pearson-Correlation and Conditional-Probability Conjectures
 
 **Author:** Lluis Eriksson  
 **License:** MIT
 
-This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and full four-layer verification artifacts resolving all three open separability conjectures from:
+This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and four accompanying verification/corroboration software layers classifying all three separability conjectures from:
 
-> L. Maccone, D. Bruss, and C. Macchiavello, *"Complementarity and correlations"*, *Phys. Rev. Lett.* **114**, 130401 (2015) (`arXiv:1408.6851`).
+> L. Maccone, D. Bruss, and C. Macchiavello, *"Complementarity and correlations"*, *Phys. Rev. Lett.* **114**, 130401 (2015) (`arXiv:1408.6851`),
+
+building on prior Pearson-correlation work by S. Tserkis, S. M. Assad, A. Conti, and M. Z. Win (*Phys. Lett. A* **519**, 129635, 2024) and the covariance-matrix framework of O. Gittsovich, O. Gühne, P. Hyllus, and J. Eisert (*Phys. Rev. A* **78**, 052319, 2008).
 
 ## Summary of Results
 
