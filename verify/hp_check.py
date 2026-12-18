@@ -171,8 +171,10 @@ def main():
         cab, ccd = eval_pearson_from_states(d, [mp.mpf(1) / 2, mp.mpf(1) / 2], [v1, v2], [v1, v2], F)
         assert cab + ccd > 1 and cab * ccd > mp.mpf("0.25")
         if d in zf_map:
-            assert abs(cab + ccd - mp.mpf(zf_map[d]["sum_lo"])) < mp.mpf("1e-9")
-            assert abs(cab * ccd - mp.mpf(zf_map[d]["prod_lo"])) < mp.mpf("1e-9")
+            assert 0 <= cab - mp.mpf(zf_map[d]["C_AB_lo"]) < mp.mpf("2e-8")
+            assert 0 <= ccd - mp.mpf(zf_map[d]["C_CD_lo"]) < mp.mpf("2e-8")
+            assert 0 <= (cab + ccd) - mp.mpf(zf_map[d]["sum_lo"]) < mp.mpf("2e-8")
+            assert 0 <= (cab * ccd) - mp.mpf(zf_map[d]["prod_lo"]) < mp.mpf("2e-8")
         if d in (5, 6, 8, 10, 12, 20, 44, 50, 100):
             hp_out["pearson"][f"d{d}"] = {
                 "L": L,
@@ -258,7 +260,10 @@ def main():
         Bs = [b0, b1, F[:, 0]] + [F[:, k] for k in range(3, d)]
         sab, scd = eval_condprob_from_states(d, ws, As, Bs, F)
         assert sab + scd > d + 1
-        assert abs((sab + scd) - mp.mpf(zf5_map[d]["sum_lo"])) < mp.mpf("1e-7")
+        assert 0 <= sab - mp.mpf(zf5_map[d]["S_AB_lo"]) < mp.mpf("2e-8")
+        assert 0 <= scd - mp.mpf(zf5_map[d]["S_CD_lo"]) < mp.mpf("2e-8")
+        assert 0 <= (sab + scd) - mp.mpf(zf5_map[d]["sum_lo"]) < mp.mpf("2e-8")
+        assert 0 <= (sab + scd - (d + 1)) - mp.mpf(zf5_map[d]["excess_lo"]) < mp.mpf("2e-8")
         hp_out["condprob_upper"][f"d{d}"] = {
             "S_AB": mp.nstr(sab, 12),
             "S_CD": mp.nstr(scd, 12),
