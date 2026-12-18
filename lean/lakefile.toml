@@ -1,0 +1,11 @@
+name = "maccone_resolution"
+version = "0.1.0"
+defaultTargets = ["MacconeResolution", "AuditAxioms"]
+
+[[lean_lib]]
+name = "MacconeResolution"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

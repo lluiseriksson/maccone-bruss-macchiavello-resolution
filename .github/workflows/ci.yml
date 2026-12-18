@@ -1,0 +1,66 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install numpy mpmath pytest
+      - name: Layer 1 - Zero-float exact Q and rational interval verification
+        run: python verify/verify_zero_float.py
+      - name: Layer 2 - 55-digit mpmath independent recomputation
+        run: python verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite and manuscript parity
+        run: pytest -v -W error
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4 formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          python3 - <<'PY'
+          with open("MacconeResolution.lean", "r", encoding="utf-8") as f:
+              src = f.read()
+          for bad in ["sorry", "admit", "native_decide", "axiom "]:
+              assert bad not in src, f"Forbidden token {bad!r} found in MacconeResolution.lean"
+          with open("/tmp/axioms.txt", "r", encoding="utf-8") as f:
+              ax = f.read()
+          for bad in ["sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"]:
+              assert bad not in ax, f"Disallowed axiom {bad!r} found in AuditAxioms output"
+          theorems = [
+              "qubit_pearson_denom_bound",
+              "qubit_pearson_cauchy_schwarz_3",
+              "qubit_condprob_identity_2d",
+              "qubit_condprob_identity_3d",
+              "qubit_condprob_positivity_3d",
+              "pearson_d3_exact_refutation",
+              "pearson_d4_exact_refutation",
+              "fejer_triangle_var_bound",
+              "condprob_lower_all_d_refutation",
+              "tao_prime_no_zero_obstruction",
+              "golden_ratio_rayleigh_tail",
+              "composite_flag_excess_pos",
+          ]
+          for t in theorems:
+              assert f"MacconeResolution.{t}" in ax, f"Missing audited theorem {t}"
+          print("LEAN_AUDIT_CI_PASS: 12/12 theorems verified with axioms <= {propext, Quot.sound}")
+          PY

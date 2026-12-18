@@ -1,0 +1,14 @@
+import MacconeResolution
+
+#print axioms MacconeResolution.qubit_pearson_denom_bound
+#print axioms MacconeResolution.qubit_pearson_cauchy_schwarz_3
+#print axioms MacconeResolution.qubit_condprob_identity_2d
+#print axioms MacconeResolution.qubit_condprob_identity_3d
+#print axioms MacconeResolution.qubit_condprob_positivity_3d
+#print axioms MacconeResolution.pearson_d3_exact_refutation
+#print axioms MacconeResolution.pearson_d4_exact_refutation
+#print axioms MacconeResolution.fejer_triangle_var_bound
+#print axioms MacconeResolution.condprob_lower_all_d_refutation
+#print axioms MacconeResolution.tao_prime_no_zero_obstruction
+#print axioms MacconeResolution.golden_ratio_rayleigh_tail
+#print axioms MacconeResolution.composite_flag_excess_pos

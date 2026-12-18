@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ssep}{\mathcal{S}_{\mathrm{sep}}}
+\newcommand{\CAB}{\mathcal{C}_{AB}}
+\newcommand{\CCD}{\mathcal{C}_{CD}}
+\newcommand{\CEF}{\mathcal{C}_{EF}}
+\newcommand{\SAB}{\mathcal{S}_{AB}}
+\newcommand{\SCD}{\mathcal{S}_{CD}}
+\newcommand{\SEF}{\mathcal{S}_{EF}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{Complete All-Dimension Resolution of the Maccone-Bruss-Macchiavello Complementary Pearson-Correlation and Conditional-Probability Conjectures}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Maccone, Bruss, and Macchiavello (\emph{Phys.\ Rev.\ Lett.}\ \textbf{114}, 130401, 2015) proved that complementary local measurements on bipartite separable states on $\C^d \otimes \C^d$ satisfy the mutual-information bound $I_{AB} + I_{CD} \le \log_2 d$, and posed three open separability conjectures for alternative classical correlation measures: (P1) the Pearson correlation sum $|\CAB| + |\CCD| \le 1$ (together with its three-basis qubit extension $|\CAB| + |\CCD| + |\CEF| \le 1$), (P2) the Pearson correlation product $|\CAB \CCD| \le 1/4$, and (S) the sum of conditional probabilities $1 \le \SAB + \SCD \le d + 1$. We resolve all three conjectures across all finite Hilbert-space dimensions $d \ge 2$, uncovering a sharp dimensional phase transition between qubits and higher-dimensional systems.
+
+First, for two qubits ($d = 2$), we prove that all of the conjectures hold unconditionally: for every separable state $\rho \in \Ssep(\C^2 \otimes \C^2)$ and any triple of pairwise mutually unbiased nondegenerate qubit observables $(A, C, E)$ on Alice and $(B, D, F)$ on Bob, $|\CAB| + |\CCD| + |\CEF| \le 1$ whenever all six local variances are positive (and $|\CAB| + |\CCD| \le 1$, $|\CAB\CCD| \le 1/4$ whenever the four variances of $A, B, C, D$ are positive), and $|\SAB - 1| + |\SCD - 1| + |\SEF - 1| \le 1$ whenever Bob's conditioning marginals in the measured bases are strictly positive (implying $1 \le \SAB + \SCD \le 3$ whenever the marginals of $B$ and $D$ are strictly positive). The conditional-probability proof reduces to an elementary all-dimension Euclidean-ball inequality certified by an explicit sum-of-squares polynomial identity.
+
+Second, for every dimension $d \ge 3$ with the canonical linear complementary observables $A = B = \sum_{j=0}^{d-1} j \ketbra{j}{j}$ and $C = D = F_d A F_d^\dagger$, we refute both Pearson conjectures (P1) and (P2) via explicit rank-2 symmetric separable states (exact over $\Q$ at $d = 3, 4$, certified by rational interval arithmetic for $5 \le d \le 44$, and proved analytically for all $d \ge 45$ via discrete Parseval finite-difference bounds on Fej\'er-triangle wavepackets), showing moreover that separable states asymptotically saturate the maximally entangled ceiling: $\sup_{\rho \in \Ssep}(|\CAB| + |\CCD|) = 2 - O(1/d) \to 2$ and $\sup_{\rho \in \Ssep}|\CAB\CCD| = 1 - O(1/d) \to 1$.
+
+Third, we refute the conditional-probability conjecture (S) in every dimension $d \ge 3$ on the lower bound via an explicit rank-2 rational separable state achieving $\SAB + \SCD = \frac{2}{3d+2} + \frac{2}{d} \le \frac{28}{33} < 1$ (with vanishing $\varepsilon \to 0^+$ limit $2/d \to 0$), and establish an exact prime/composite zero-attainment dichotomy: exact $\SAB + \SCD = 0$ with strictly positive marginals is attained by an explicit shifted Dirac-comb separable state whenever $d = ab$ ($a, b \ge 2$) is composite, whereas no separable state can achieve $\SAB + \SCD = 0$ for $(I, F_p)$ in any prime dimension $d = p$ by Tao's uncertainty principle. Finally, we refute the conditional-probability upper bound $\SAB + \SCD \le d + 1$ in every dimension $d \ge 4$ via three-scale hierarchical cascades (certified at finite $\varepsilon = 10^{-4}$ for $4 \le d \le 14$ and proved analytically for all $d \ge 15$ by Golden-Ratio discrete Poisson summation and a $2 \times 2$ Rayleigh bound), and show that in every composite dimension $d = ab$ ($a, b \ge 2$) an explicit Dirac-comb flag-projection cascade achieves $\sup_{\rho \in \Ssep}(\SAB + \SCD) \ge d + 1 + \sqrt{(1 - 1/a)(1 - 1/b)}$, approaching $d + 2$ along squares $d = m^2$. By continuity, all refutations persist on open neighborhoods of full-rank separable states. The isolated upper-bound question $\SAB + \SCD \le 4$ for separable two-qutrit states ($d = 3$) remains open. All rational identities, interval bounds, high-precision checks, and core integer lemmas are independently verified across a zero-float Python suite, 55-digit \texttt{mpmath}, adversarial \texttt{pytest} tests, and pure-\texttt{Init} Lean 4.36.0.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Understanding bipartite entanglement through classical correlations between local measurements in complementary bases is a central theme in quantum foundations and entanglement detection \cite{MacconeBrussMacchiavello2015,SpenglerHuberBrierleyAdaktylosHiesmayr2012,HofmannTakeuchi2003,GuhneToth2009}. Let $\mathcal{H} = \C^d \otimes \C^d$ ($d \ge 2$), and let $\Ssep(\C^d \otimes \C^d)$ denote the convex set of separable states, namely finite convex combinations $\rho = \sum_r w_r \rho_A^{(r)} \otimes \rho_B^{(r)}$ with $w_r > 0$, $\sum_r w_r = 1$, and local density operators $\rho_A^{(r)}, \rho_B^{(r)}$ on $\C^d$. Two nondegenerate Hermitian observables $A = \sum_{i=0}^{d-1} \lambda_i \ketbra{a_i}{a_i}$ and $C = \sum_{j=0}^{d-1} \mu_j \ketbra{c_j}{c_j}$ on $\C^d$ are called \emph{complementary} if their eigenbases are mutually unbiased (MUBs), meaning
+\begin{equation}\label{eq:mub}
+|\braket{a_i}{c_j}|^2 = \frac{1}{d} \qquad \text{for all } i, j \in \{0, \dots, d-1\}.
+\end{equation}
+Given complementary pairs $(A, C)$ on Alice and $(B, D)$ on Bob, local projective measurements of $A \otimes B$ and $C \otimes D$ on a state $\rho$ produce classical joint distributions $p(a_i, b_j) = \Tr[\rho (\ketbra{a_i}{a_i} \otimes \ketbra{b_j}{b_j})]$ and $p(c_i, d_j) = \Tr[\rho (\ketbra{c_i}{c_i} \otimes \ketbra{d_j}{d_j})]$, with marginals $p(b_j) = \sum_i p(a_i, b_j)$ and $p(d_j) = \sum_i p(c_i, d_j)$.
+
+In their landmark Letter \cite{MacconeBrussMacchiavello2015}, Maccone, Bruss, and Macchiavello studied three classical correlation functionals for complementary observables:
+\begin{enumerate}
+\item the classical mutual information $I_{AB} = H(A) - H(A|B)$, for which they proved via entropy concavity and the Maassen-Uffink entropic uncertainty relation \cite{MaassenUffink1988} that every separable state obeys $I_{AB} + I_{CD} \le \log_2 d$ (and $I_{AB} + I_{CD} + I_{EF} \le 1$ for three MUBs on two qubits using the Sanchez-Ruiz bound \cite{SanchezRuiz1995});
+\item the Pearson correlation coefficient (defined whenever $\sigma_A, \sigma_B > 0$),
+\begin{equation}\label{eq:pearson}
+\CAB(\rho) := \frac{\langle A \otimes B \rangle_\rho - \langle A \rangle_\rho \langle B \rangle_\rho}{\sigma_A(\rho)\,\sigma_B(\rho)},
+\end{equation}
+where $\langle X \rangle_\rho = \Tr(\rho X)$ and $\sigma_X(\rho) = \sqrt{\langle X^2 \rangle_\rho - \langle X \rangle_\rho^2}$;
+\item the sum of conditional probabilities (defined whenever Bob's marginals satisfy $p(b_i) > 0$ for all $i$),
+\begin{equation}\label{eq:condprob}
+\SAB(\rho) := \sum_{i=0}^{d-1} p(a_i | b_i) = \sum_{i=0}^{d-1} \frac{p(a_i, b_i)}{p(b_i)}.
+\end{equation}
+\end{enumerate}
+
+Maccone, Bruss, and Macchiavello \cite{MacconeBrussMacchiavello2015} proved that the maximally entangled ceilings $|\CAB| + |\CCD| = 2$ (for linear complementary observables) and $\SAB + \SCD = 2d$ characterize maximally entangled states, and formulated three open separability conjectures for arbitrary finite dimension $d \ge 2$:
+\begin{itemize}
+\item \textbf{Conjecture (P1) (Pearson sum; \cite{MacconeBrussMacchiavello2015}, Pearson correlation, item (i)):} For every separable state $\rho \in \Ssep(\C^d \otimes \C^d)$ with positive local variances, $|\CAB| + |\CCD| \le 1$; moreover, for two qubits ($d = 2$) with three pairwise MUBs $(A, C, E)$ and $(B, D, F)$, $|\CAB| + |\CCD| + |\CEF| \le 1$ (\cite{MacconeBrussMacchiavello2015}, Supplemental Material, subsection \emph{Correlations on 3 MUBs for qubits}).
+\item \textbf{Conjecture (P2) (Pearson product; \cite{MacconeBrussMacchiavello2015}, Pearson correlation, item (ii)):} For every separable state $\rho \in \Ssep(\C^d \otimes \C^d)$ with positive local variances, $|\CAB \CCD| \le 1/4$.
+\item \textbf{Conjecture (S) (Sum of conditional probabilities; \cite{MacconeBrussMacchiavello2015}, Sum of conditional probabilities, item (ii)):} For every separable state $\rho \in \Ssep(\C^d \otimes \C^d)$ with positive Bob marginals, $1 \le \SAB + \SCD \le d + 1$.
+\end{itemize}
+They noted that proofs were obstructed by the absence of convexity or concavity for both $\CAB$ and $\SAB$ (due to variance denominators and Bayes conditioning), while large-scale Monte Carlo experiments on $10^8$ random two-qubit states supported all three conjectures and demonstrated that the three-MUB Pearson criterion detected more two-qubit entangled states than optimal Bell-state entanglement witnesses ($9.67\%$ versus $8.61\%$) as well as all entangled Werner states ($p > 1/3$).
+
+\subsection{Summary of Main Theorems}
+
+Throughout Sections 3 to 5, we fix the canonical Fourier complementary observables explicitly singled out in \cite{MacconeBrussMacchiavello2015}:
+\begin{equation}\label{eq:canonical}
+A = B = \sum_{j=0}^{d-1} j\,\ketbra{j}{j}, \qquad
+C = D = F_d A F_d^\dagger = \sum_{k=0}^{d-1} k\,\ketbra{\tilde{k}}{\tilde{k}},
+\end{equation}
+where $(F_d)_{j,k} = \frac{1}{\sqrt{d}}\,\omega^{jk}$ with $\omega = e^{2\pi i/d}$, so $\ket{\tilde{k}} = F_d \ket{k} = \frac{1}{\sqrt{d}}\sum_{j=0}^{d-1}\omega^{jk}\ket{j}$ and for any unit vector $\ket{\alpha} \in \C^d$, the $C$-outcome probabilities are $p_C(\alpha)_k = |\braket{\tilde{k}}{\alpha}|^2 = |(F_d^\dagger \alpha)_k|^2$ (and identically for $D$ on Bob). Note that $|\braket{j}{\tilde{k}}|^2 = 1/d$ for all $j, k$.
+
+Our five main theorems deliver a complete resolution of Conjectures (P1), (P2), and (S) across every dimension $d \ge 2$, summarized in Table~\ref{tab:summary}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete all-dimension resolution of the Maccone-Bruss-Macchiavello (PRL 114, 130401) conjectures (Theorems~\ref{thm:qubit-pearson} to \ref{thm:condprob-upper}). Every refutation holds for canonical linear Fourier observables \eqref{eq:canonical} and persists on open neighborhoods of full-rank separable states.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Conjecture & $d = 2$ & $d = 3$ & $d \ge 4$ (Prime) & $d = ab \ge 4$ (Comp.) \\
+\midrule
+(P1) $|\CAB|{+}|\CCD| \le 1$ & \textbf{TRUE} (3-MUB) & \textbf{FALSE} ($3161/2821$) & \textbf{FALSE} ($\to 2$) & \textbf{FALSE} ($\to 2$) \\
+(P2) $|\CAB\CCD| \le 1/4$ & \textbf{TRUE} & \textbf{FALSE} ($152352/493675$) & \textbf{FALSE} ($\to 1$) & \textbf{FALSE} ($\to 1$) \\
+(S-lo) $\SAB{+}\SCD \ge 1$ & \textbf{TRUE} (3-MUB) & \textbf{FALSE} ($\le \tfrac{28}{33}$; no $0$) & \textbf{FALSE} ($\to 0$; no $0$) & \textbf{FALSE} (exact $0$) \\
+(S-hi) $\SAB{+}\SCD \le d{+}1$ & \textbf{TRUE} (3-MUB) & Open (Rem.~\ref{rem:d3-open}) & \textbf{FALSE} (Thm.~\ref{thm:condprob-upper}a) & \textbf{FALSE} (Thm.~\ref{thm:condprob-upper}b) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Unconditional Two-Qubit Pearson Bound, 2-MUB and 3-MUB]\label{thm:qubit-pearson}
+Let $\rho \in \Ssep(\C^2 \otimes \C^2)$ be any separable two-qubit state.
+\begin{enumerate}
+\item[(a)] For any pair of complementary nondegenerate qubit observables $(A, C)$ on Alice and $(B, D)$ on Bob such that $\sigma_A(\rho), \sigma_B(\rho), \sigma_C(\rho), \sigma_D(\rho) > 0$,
+\begin{equation}\label{eq:thm1-2mub}
+|\CAB(\rho)| + |\CCD(\rho)| \le 1 \qquad \text{and} \qquad |\CAB(\rho)\,\CCD(\rho)| \le \frac{1}{4}.
+\end{equation}
+\item[(b)] For any triple of pairwise complementary nondegenerate qubit observables $(A, C, E)$ on Alice and $(B, D, F)$ on Bob such that all six local variances are strictly positive,
+\begin{equation}\label{eq:thm1-3mub}
+|\CAB(\rho)| + |\CCD(\rho)| + |\CEF(\rho)| \le 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional Two-Qubit Conditional-Probability Bound, 2-MUB and 3-MUB]\label{thm:qubit-condprob}
+Let $\rho \in \Ssep(\C^2 \otimes \C^2)$ be any separable two-qubit state.
+\begin{enumerate}
+\item[(a)] For any pair of complementary nondegenerate qubit observables $(A, C)$ on Alice and $(B, D)$ on Bob such that Bob's marginals $p(b_i), p(d_i)$ ($i \in \{0, 1\}$) are strictly positive,
+\begin{equation}\label{eq:thm2-2mub}
+|\SAB(\rho) - 1| + |\SCD(\rho) - 1| \le 1,
+\end{equation}
+and in particular $1 \le \SAB(\rho) + \SCD(\rho) \le 3$.
+\item[(b)] For any triple of pairwise complementary nondegenerate qubit observables $(A, C, E)$ on Alice and $(B, D, F)$ on Bob such that Bob's marginals $p(b_i), p(d_i), p(f_i)$ ($i \in \{0, 1\}$) are strictly positive,
+\begin{equation}\label{eq:thm2-3mub}
+|\SAB(\rho) - 1| + |\SCD(\rho) - 1| + |\SEF(\rho) - 1| \le 1,
+\end{equation}
+and in particular $2 \le \SAB(\rho) + \SCD(\rho) + \SEF(\rho) \le 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-$d \ge 3$ Refutation of Both Pearson Conjectures and Asymptotic Ceiling Saturation]\label{thm:pearson-refute}
+For every integer $d \ge 3$ and the canonical linear complementary observables \eqref{eq:canonical}, there exists an explicit symmetric rank-2 separable state $\rho_d = \frac{1}{2}\ketbra{\psi_1}{\psi_1}^{\otimes 2} + \frac{1}{2}\ketbra{\psi_2}{\psi_2}^{\otimes 2} \in \Ssep(\C^d \otimes \C^d)$ with positive local variances that simultaneously violates both Conjecture (P1) and Conjecture (P2):
+\begin{equation}\label{eq:thm3-viol}
+|\CAB(\rho_d)| + |\CCD(\rho_d)| > 1 \qquad \text{and} \qquad |\CAB(\rho_d)\,\CCD(\rho_d)| > \frac{1}{4}.
+\end{equation}
+Specifically:
+\begin{enumerate}
+\item[(a)] At $d = 3$ and $d = 4$, explicit rational-correlation rank-2 states achieve
+\[
+\CAB(\rho_3) + \CCD(\rho_3) = \frac{3161}{2821} \approx 1.120525, \quad \CAB(\rho_3)\CCD(\rho_3) = \frac{152352}{493675} \approx 0.308608,
+\]
+\[
+\CAB(\rho_4) + \CCD(\rho_4) = \frac{16678}{15351} \approx 1.086444, \quad \CAB(\rho_4)\CCD(\rho_4) = \frac{9075}{35819} \approx 0.253357.
+\]
+\item[(b)] For every $5 \le d \le 44$, the Fej\'er-triangle wavepacket pair with half-width $L = \min(\lfloor(d-1)/2\rfloor, \max(1, \lfloor\sqrt{d}/2\rfloor))$ and frequency $k_1 = \lfloor d/4 \rfloor$ is certified by rational interval arithmetic to satisfy \eqref{eq:thm3-viol}.
+\item[(c)] For every $d \ge 45$, the Fej\'er-triangle wavepacket pair with $L = \lfloor \sqrt{2d} \rfloor$ and $k_1 = \lfloor d/3 \rfloor$ satisfies $\CAB(\rho_d) > 93/100$ and $\CCD(\rho_d) > 33/100$, hence $\CAB(\rho_d) + \CCD(\rho_d) > 5/4$ and $\CAB(\rho_d)\CCD(\rho_d) > 3/10$. Moreover, as $d \to \infty$,
+\begin{equation}\label{eq:thm3-asymp}
+|\CAB(\rho_d)| + |\CCD(\rho_d)| = 2 - O(d^{-1}) \longrightarrow 2, \qquad
+|\CAB(\rho_d)\,\CCD(\rho_d)| = 1 - O(d^{-1}) \longrightarrow 1.
+\end{equation}
+\end{enumerate}
+By continuity of $\CAB$ and $\CCD$ on states with positive local variances, for every $d \ge 3$ there exists $\eta_d > 0$ such that the full-rank separable state $(1 - \eta)\rho_d + \eta\, I/d^2$ also violates both (P1) and (P2) for all $\eta \in [0, \eta_d)$.
+\end{theorem}
+
+\begin{theorem}[All-$d \ge 3$ Conditional-Probability Lower Bound and Prime/Composite Dichotomy]\label{thm:condprob-lower}
+Let $d \ge 3$ and take the canonical Fourier observables \eqref{eq:canonical}.
+\begin{enumerate}
+\item[(a)] \emph{Universal rational refutation.} The explicit rank-2 separable state
+\begin{equation}\label{eq:thm4-state}
+\rho_d^{\mathrm{lo}} = \frac{3}{4}\,\ketbra{\alpha_1}{\alpha_1} \otimes \ketbra{\beta_1}{\beta_1} + \frac{1}{4}\,\ketbra{\alpha_0}{\alpha_0} \otimes \ketbra{\beta_0}{\beta_0},
+\end{equation}
+with $\ket{\alpha_1} = \frac{1}{\sqrt{d-2}}\sum_{j=2}^{d-1}\ket{j}$, $\ket{\beta_1} = \ket{\alpha_0} = \frac{\ket{0} - \ket{1}}{\sqrt{2}}$, and $\ket{\beta_0} = \ket{\tilde{0}}$, has strictly positive Bob marginals in both $B$ and $D$ and satisfies
+\begin{equation}\label{eq:thm4-val}
+\SAB(\rho_d^{\mathrm{lo}}) + \SCD(\rho_d^{\mathrm{lo}}) = \frac{2}{3d + 2} + \frac{2}{d} \le \frac{28}{33} \approx 0.848485 < 1 \qquad (\forall\, d \ge 3).
+\end{equation}
+Replacing the weights $(3/4, 1/4)$ by $(1-\varepsilon, \varepsilon)$ drives $\SAB + \SCD \to 2/d$ as $\varepsilon \to 0^+$ (and at $d = 3$, taking $\ket{\alpha_1}$ to be the top eigenvector of $\ketbra{2}{2} + \ketbra{\tilde{0}}{\tilde{0}}$ achieves the limit $1 - 1/\sqrt{3} \approx 0.422650$).
+\item[(b)] \emph{Exact prime/composite zero-attainment dichotomy.}
+If $d = ab$ is composite ($a, b \ge 2$), then the explicit separable mixture of $K = \max(a, b)$ shifted Dirac-comb product states has strictly positive Bob marginals and attains exact $\SAB + \SCD = 0$. Conversely, if $d = p$ is prime, then no separable state $\rho \in \Ssep(\C^p \otimes \C^p)$ with strictly positive Bob marginals can satisfy $\SAB(\rho) + \SCD(\rho) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-$d \ge 4$ Conditional-Probability Upper-Bound Refutation and Composite Flag Projection]\label{thm:condprob-upper}
+Let $d \ge 4$ and take the canonical Fourier observables \eqref{eq:canonical}.
+\begin{enumerate}
+\item[(a)] \emph{Universal refutation for all $d \ge 4$.} There exists an explicit separable state $\rho_d^{\mathrm{hi}} \in \Ssep(\C^d \otimes \C^d)$ with strictly positive Bob marginals in $B$ and $D$ satisfying
+\begin{equation}\label{eq:thm5-viol}
+\SAB(\rho_d^{\mathrm{hi}}) + \SCD(\rho_d^{\mathrm{hi}}) > d + 1.
+\end{equation}
+Specifically, for a three-scale hierarchical mixture $\rho_d(\varepsilon)$ with $\varepsilon > 0$: for $4 \le d \le 14$, explicit $M^4$-power-iteration trial states at $\varepsilon = 10^{-4}$ are certified by rational interval arithmetic to satisfy \eqref{eq:thm5-viol}; for all $d \ge 15$, discrete Poisson summation in the Golden-Ratio parameter $r = -\phi^{-2} = -(3 - \sqrt{5})/2$ and a $2 \times 2$ Rayleigh bound prove $\lim_{\varepsilon \to 0^+}(\SAB(\rho_d(\varepsilon)) + \SCD(\rho_d(\varepsilon))) \ge d + 1 + \frac{4}{525} > d + 1$, so \eqref{eq:thm5-viol} holds for all sufficiently small $\varepsilon > 0$. By continuity, full-rank depolarized perturbations $(1 - \eta)\rho_d^{\mathrm{hi}} + \eta\, I/d^2$ also satisfy \eqref{eq:thm5-viol} for sufficiently small $\eta > 0$.
+\item[(b)] \emph{Composite Dirac-comb flag-projection excess.} For every composite dimension $d = ab$ ($a, b \ge 2$), an explicit four-scale Dirac-comb flag cascade satisfies
+\begin{equation}\label{eq:thm5-flag}
+\sup_{\rho \in \Ssep(\C^d \otimes \C^d)} \bigl(\SAB(\rho) + \SCD(\rho)\bigr) \ge d + 1 + \sqrt{\left(1 - \frac{1}{a}\right)\left(1 - \frac{1}{b}\right)},
+\end{equation}
+approaching $d + 2$ along square dimensions $d = m^2$. At $d = 4$, an explicit four-term rational realization at $\varepsilon = 10^{-4}$ achieves $\SAB + \SCD = 5.4998291698\dots > 5.49 > 5$ (with $\varepsilon \to 0^+$ limit $11/2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to Prior Work]\label{rem:prior}
+Our Theorems~\ref{thm:qubit-pearson} and \ref{thm:qubit-condprob} supply the missing rigorous foundation for the entire two-qubit entanglement-detection framework of Maccone, Bruss, and Macchiavello \cite{MacconeBrussMacchiavello2015} (including their 3-MUB Pearson criterion in the Supplemental Material and its comparison against local uncertainty relations \cite{HofmannTakeuchi2003} and Bell-state witnesses). At the same time, Theorems~\ref{thm:pearson-refute}, \ref{thm:condprob-lower}, and \ref{thm:condprob-upper} prove that neither Pearson correlation nor the sum of conditional probabilities defines a valid dimension-independent separability threshold above $d = 2$ for canonical complementary observables: for $d \ge 3$ (respectively $d \ge 4$ for the upper bound of $\SAB + \SCD$), the very classical correlation regimes previously conjectured to witness entanglement are populated by separable states, including open neighborhoods of full-rank separable states. This stands in sharp contrast to the mutual-information bound $I_{AB} + I_{CD} \le \log_2 d$ proved in \cite{MacconeBrussMacchiavello2015} for all finite dimensions $d \ge 2$ via entropy concavity and the Maassen-Uffink uncertainty relation \cite{MaassenUffink1988}.
+\end{remark}
+
+\section{Unconditional Two-Qubit Proofs (Theorems~\ref{thm:qubit-pearson} and \ref{thm:qubit-condprob})}
+
+Every nondegenerate Hermitian observable $A$ on $\C^2$ with eigenbasis $\{\ket{a_0}, \ket{a_1}\}$ and distinct eigenvalues $\lambda_0 \neq \lambda_1$ has the form
+\[
+A = \frac{\lambda_0 + \lambda_1}{2}\,I + \frac{\lambda_0 - \lambda_1}{2}\,(\hat{a} \cdot \vec{\sigma}),
+\]
+where $\hat{a} \in S^2 \subset \R^3$ is the Bloch vector of $\ket{a_0}$ and $\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$. Two qubit eigenbases $\{\ket{a_0}, \ket{a_1}\}$ and $\{\ket{c_0}, \ket{c_1}\}$ are mutually unbiased if and only if $\frac{1}{2} = |\braket{a_0}{c_0}|^2 = \frac{1 + \hat{a} \cdot \hat{c}}{2}$, equivalently $\hat{a} \cdot \hat{c} = 0$. Therefore, any pair $(A, C)$ (respectively triple $(A, C, E)$) of pairwise complementary nondegenerate qubit observables corresponds to an orthonormal pair $(\hat{a}, \hat{c})$ (respectively orthonormal basis $(\hat{a}, \hat{c}, \hat{e})$) of $\R^3$, and likewise $(\hat{b}, \hat{d})$ (or $(\hat{b}, \hat{d}, \hat{f})$) on Bob.
+
+Write any separable two-qubit state as $\rho = \sum_{r=1}^N w_r \rho_A^{(r)} \otimes \rho_B^{(r)}$ with $w_r > 0$, $\sum_r w_r = 1$, and local Bloch vectors $\vec{u}^{(r)}, \vec{v}^{(r)} \in \R^3$ satisfying $\|\vec{u}^{(r)}\|_2 \le 1$ and $\|\vec{v}^{(r)}\|_2 \le 1$. Let $u_1^{(r)} = \hat{a} \cdot \vec{u}^{(r)}$, $u_2^{(r)} = \hat{c} \cdot \vec{u}^{(r)}$, and (when a third MUB is present) $u_3^{(r)} = \hat{e} \cdot \vec{u}^{(r)}$, and define $v_j^{(r)}$ analogously along $(\hat{b}, \hat{d}, \hat{f})$. By Parseval's inequality in $\R^3$, for $n \in \{2, 3\}$ we have
+\begin{equation}\label{eq:bloch-ball}
+\sum_{j=1}^n \bigl(u_j^{(r)}\bigr)^2 \le \|\vec{u}^{(r)}\|_2^2 \le 1, \qquad
+\sum_{j=1}^n \bigl(v_j^{(r)}\bigr)^2 \le \|\vec{v}^{(r)}\|_2^2 \le 1 \qquad (\forall\, r).
+\end{equation}
+Denote ensemble expectations over $\{w_r\}$ by $\mathbb{E}[\cdot]$, and set $\bar{u}_j = \mathbb{E}[u_j]$ and $m_j = \bar{v}_j = \mathbb{E}[v_j]$.
+
+\subsection{Proof of Theorem~\ref{thm:qubit-pearson}}
+
+\begin{proof}
+Let $n \in \{2, 3\}$, and denote the $n$ complementary pairs by $(X_j, Y_j)$ for $j = 1, \dots, n$. Because $|\mathcal{C}_{XY}|$ is invariant under nondegenerate affine rescalings $X \mapsto \alpha X + \beta I$ ($\alpha \neq 0$) on either subsystem, we may replace each observable by its corresponding Pauli operator $\hat{n}_j \cdot \vec{\sigma}$ without changing $|\mathcal{C}_{X_j Y_j}|$. Since $(\hat{n}_j \cdot \vec{\sigma})^2 = I$, the local variances are
+\[
+\sigma_{X_j}^2 = 1 - \bar{u}_j^2 = 1 - p_j > 0, \qquad \sigma_{Y_j}^2 = 1 - \bar{v}_j^2 = 1 - q_j > 0,
+\]
+where $p_j := \bar{u}_j^2$ and $q_j := \bar{v}_j^2$. Set $s_j := \mathbb{E}[u_j^2]$ and $t_j := \mathbb{E}[v_j^2]$. By Jensen's inequality and \eqref{eq:bloch-ball},
+\[
+0 \le p_j \le s_j \le 1, \qquad 0 \le q_j \le t_j \le 1, \qquad \sum_{j=1}^n s_j \le 1, \qquad \sum_{j=1}^n t_j \le 1,
+\]
+with $1 - p_j > 0$ and $1 - q_j > 0$ by the positive-variance hypothesis.
+
+The covariance is $\Cov(X_j, Y_j) = \mathbb{E}[(u_j - \bar{u}_j)(v_j - \bar{v}_j)]$. Applying Cauchy-Schwarz across the ensemble weights $\{w_r\}$ gives
+\[
+|\Cov(X_j, Y_j)| \le \sqrt{\mathbb{E}[(u_j - \bar{u}_j)^2]}\,\sqrt{\mathbb{E}[(v_j - \bar{v}_j)^2]} = \sqrt{s_j - p_j}\,\sqrt{t_j - q_j},
+\]
+and dividing by $\sigma_{X_j}\sigma_{Y_j} = \sqrt{1 - p_j}\sqrt{1 - q_j}$ yields
+\begin{equation}\label{eq:pearson-step1}
+|\mathcal{C}_{X_j Y_j}| \le \sqrt{\frac{s_j - p_j}{1 - p_j}}\,\sqrt{\frac{t_j - q_j}{1 - q_j}}.
+\end{equation}
+Now observe the elementary identity
+\[
+s_j - \frac{s_j - p_j}{1 - p_j} = \frac{p_j(1 - s_j)}{1 - p_j} \ge 0,
+\]
+since $p_j \ge 0$, $1 - s_j \ge 0$, and $1 - p_j > 0$ (formalized over $\Z$ in Lean 4 as \texttt{qubit\_\allowbreak pearson\_\allowbreak denom\_\allowbreak bound}). Applying this bound to both factors in \eqref{eq:pearson-step1} gives $|\mathcal{C}_{X_j Y_j}| \le \sqrt{s_j t_j}$. Summing over $j = 1, \dots, n$ and applying Cauchy-Schwarz (formalized over $\Z$ as \texttt{qubit\_\allowbreak pearson\_\allowbreak cauchy\_\allowbreak schwarz\_\allowbreak 3}) yields
+\[
+\sum_{j=1}^n |\mathcal{C}_{X_j Y_j}| \le \sum_{j=1}^n \sqrt{s_j t_j} \le \sqrt{\sum_{j=1}^n s_j}\,\sqrt{\sum_{j=1}^n t_j} \le 1 \cdot 1 = 1.
+\]
+Setting $n = 2$ proves the first inequality in \eqref{eq:thm1-2mub} (requiring only $\sigma_A, \sigma_B, \sigma_C, \sigma_D > 0$), and AM-GM immediately yields $|\CAB\CCD| \le \frac{1}{4}(|\CAB| + |\CCD|)^2 \le \frac{1}{4}$. Setting $n = 3$ proves \eqref{eq:thm1-3mub}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:qubit-condprob}}
+
+The key to Theorem~\ref{thm:qubit-condprob} is a general pointwise Euclidean-ball inequality valid in every Euclidean dimension $n \ge 1$.
+
+\begin{lemma}[Pointwise Euclidean-Ball Inequality]\label{lem:euclid-ball}
+Let $n \ge 1$, let $m = (m_1, \dots, m_n) \in (-1, 1)^n$, and let $v = (v_1, \dots, v_n) \in \R^n$ satisfy $\|v\|_2 \le 1$. Define $x = (x_1, \dots, x_n) \in \R^n$ by $x_j := \frac{v_j - m_j}{1 - m_j^2}$. Then
+\begin{equation}\label{eq:euclid-ball}
+\|x\|_2 \le 1 - m \cdot x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\|x\|_2 = \sup_{u \in S^{n-1}} (u \cdot x)$, inequality \eqref{eq:euclid-ball} is equivalent to proving that for every unit vector $u = (u_1, \dots, u_n) \in S^{n-1}$ ($\sum_{j=1}^n u_j^2 = 1$),
+\begin{equation}\label{eq:euclid-dual}
+(u + m) \cdot x \le 1.
+\end{equation}
+Write $D_j := 1 - m_j^2 > 0$, $a_j := \frac{m_j(u_j + m_j)}{D_j}$, and $b_j := \frac{(u_j + m_j)^2}{D_j^2}$. Expanding $(u + m) \cdot x$ and applying Cauchy-Schwarz to $\sum_{j=1}^n \frac{u_j + m_j}{D_j} v_j$ using $\|v\|_2 \le 1$ gives
+\[
+(u + m) \cdot x = \sum_{j=1}^n \frac{u_j + m_j}{D_j} v_j - \sum_{j=1}^n a_j \le \left(\sum_{j=1}^n b_j\right)^{1/2} \|v\|_2 - \sum_{j=1}^n a_j \le \left(\sum_{j=1}^n b_j\right)^{1/2} - \sum_{j=1}^n a_j.
+\]
+Hence \eqref{eq:euclid-dual} follows once we prove two facts:
+\begin{equation}\label{eq:pos-and-sq}
+1 + \sum_{j=1}^n a_j > 0 \qquad \text{and} \qquad \left(1 + \sum_{j=1}^n a_j\right)^2 - \sum_{j=1}^n b_j \ge 0.
+\end{equation}
+
+For the first inequality in \eqref{eq:pos-and-sq}, put $S := 1 + \sum_{j=1}^n \frac{m_j^2}{D_j} \ge 1$ and $Q := \sum_{j=1}^n \frac{m_j^2}{D_j^2}$. Direct expansion gives
+\begin{align*}
+S^2 - Q &= 1 + \sum_{j=1}^n \frac{2 m_j^2 D_j + m_j^4 - m_j^2}{D_j^2} + 2\sum_{1 \le i < j \le n} \frac{m_i^2 m_j^2}{D_i D_j} \\
+&= 1 + \sum_{j=1}^n \frac{m_j^2}{D_j} + 2\sum_{1 \le i < j \le n} \frac{m_i^2 m_j^2}{D_i D_j} \ge 1 > 0,
+\end{align*}
+because $2 m_j^2(1 - m_j^2) + m_j^4 - m_j^2 = m_j^2(1 - m_j^2) = m_j^2 D_j$ (formalized for $n = 3$ as \texttt{qubit\_\allowbreak condprob\_\allowbreak positivity\_\allowbreak 3d}). Therefore $\sqrt{Q} < S$, and Cauchy-Schwarz on $\|u\|_2 = 1$ yields
+\[
+1 + \sum_{j=1}^n a_j = S + \sum_{j=1}^n \frac{m_j u_j}{D_j} \ge S - \sqrt{Q}\,\|u\|_2 = S - \sqrt{Q} > 0.
+\]
+
+For the second inequality in \eqref{eq:pos-and-sq}, check first the single-coordinate identity
+\[
+2 a_j + a_j^2 - b_j = \frac{(u_j + m_j)\bigl[2 m_j(1 - m_j^2) - (1 - m_j^2)(u_j + m_j)\bigr]}{D_j^2} = \frac{m_j^2 - u_j^2}{D_j}.
+\]
+Using $\sum_{j=1}^n u_j^2 = 1$, we rewrite the diagonal contribution as
+\[
+1 + \sum_{j=1}^n (2 a_j + a_j^2 - b_j) = \sum_{j=1}^n \left(u_j^2 + \frac{m_j^2 - u_j^2}{1 - m_j^2}\right) = \sum_{j=1}^n \frac{m_j^2(1 - u_j^2)}{D_j} = \sum_{1 \le i < j \le n} \left(\frac{m_j^2 u_i^2}{D_j} + \frac{m_i^2 u_j^2}{D_i}\right).
+\]
+Pairing each $(i, j)$ summand with the cross-term $2 a_i a_j$ and using $D_i = 1 - m_i^2$, $D_j = 1 - m_j^2$ produces the exact sum-of-squares identity
+\begin{align}\label{eq:sos-id}
+\left(1 + \sum_{j=1}^n a_j\right)^2 - \sum_{j=1}^n b_j
+&= \sum_{1 \le i < j \le n} \frac{m_j^2 u_i^2 D_i + m_i^2 u_j^2 D_j + 2 m_i m_j(u_i + m_i)(u_j + m_j)}{D_i D_j} \nonumber \\
+&= \sum_{1 \le i < j \le n} \frac{(m_j u_i + m_i u_j + m_i m_j)^2 + m_i^2 m_j^2 \sum_{k \notin \{i, j\}} u_k^2}{D_i D_j} \ge 0.
+\end{align}
+(The cleared-denominator polynomial forms of \eqref{eq:sos-id} for $n = 2$ and $n = 3$ are formally proved in Lean 4 as \texttt{qubit\_\allowbreak condprob\_\allowbreak identity\_\allowbreak 2d} and \texttt{qubit\_\allowbreak condprob\_\allowbreak identity\_\allowbreak 3d}.) Both parts of \eqref{eq:pos-and-sq} hold, completing the proof of \eqref{eq:euclid-ball}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qubit-condprob}]
+Let $n \in \{2, 3\}$ and denote the $n$ complementary observable pairs by $(A_j, B_j)$ ($j = 1, \dots, n$), with eigenprojectors $P_{j,\pm} = (I \pm \hat{a}_j \cdot \vec{\sigma})/2$ on Alice and $Q_{j,\pm} = (I \pm \hat{b}_j \cdot \vec{\sigma})/2$ on Bob. Strictly positive Bob marginals $p(b_{j,\pm}) = (1 \pm m_j)/2 > 0$ mean precisely $|m_j| < 1$, i.e., $m = (m_1, \dots, m_n) \in (-1, 1)^n$. Direct algebra on the two-outcome conditional probabilities gives
+\begin{align*}
+\mathcal{S}_{A_j B_j} &= \frac{1 + \bar{u}_j + m_j + \mathbb{E}[u_j v_j]}{2(1 + m_j)} + \frac{1 - \bar{u}_j - m_j + \mathbb{E}[u_j v_j]}{2(1 - m_j)} \\
+&= 1 + \frac{\mathbb{E}[u_j v_j] - \bar{u}_j m_j}{1 - m_j^2} = 1 + \mathbb{E}\!\left[u_j \cdot \frac{v_j - m_j}{1 - m_j^2}\right],
+\end{align*}
+where the last equality uses $\mathbb{E}[v_j - m_j] = 0$. (Relabeling outcomes on one side flips $\hat{a}_j \mapsto -\hat{a}_j$ and leaves $|\mathcal{S}_{A_j B_j} - 1|$ invariant.)
+
+Choose signs $\sigma_j \in \{-1, +1\}$ such that $|\mathcal{S}_{A_j B_j} - 1| = \sigma_j (\mathcal{S}_{A_j B_j} - 1)$ for $j = 1, \dots, n$, and set $x_j^{(r)} := \frac{v_j^{(r)} - m_j}{1 - m_j^2}$. Using Cauchy-Schwarz in $\R^n$ together with \eqref{eq:bloch-ball} (so $\|\sigma \odot u^{(r)}\|_2 = \|u^{(r)}\|_2 \le 1$ and $\|v^{(r)}\|_2 \le 1$), followed by Lemma~\ref{lem:euclid-ball}, we obtain
+\[
+\sum_{j=1}^n |\mathcal{S}_{A_j B_j} - 1| = \mathbb{E}\!\left[\sum_{j=1}^n (\sigma_j u_j)\, x_j\right] \le \mathbb{E}\bigl[\|u\|_2\,\|x\|_2\bigr] \le \mathbb{E}\bigl[\|x\|_2\bigr] \le \mathbb{E}\bigl[1 - m \cdot x\bigr] = 1,
+\]
+since $\mathbb{E}[x_j] = \frac{\mathbb{E}[v_j] - m_j}{1 - m_j^2} = 0$. Taking $n = 2$ gives \eqref{eq:thm2-2mub} and hence $1 \le \SAB + \SCD \le 3$; taking $n = 3$ gives \eqref{eq:thm2-3mub} and hence $2 \le \SAB + \SCD + \SEF \le 4$.
+\end{proof}
+
+\section{All-\texorpdfstring{$d \ge 3$}{d >= 3} Refutation of Both Pearson Conjectures (Theorem~\ref{thm:pearson-refute})}
+
+For any symmetric equal-weight rank-2 separable state
+\begin{equation}\label{eq:sym-rank2}
+\rho_d = \frac{1}{2}\ketbra{\psi_1}{\psi_1} \otimes \ketbra{\psi_1}{\psi_1} + \frac{1}{2}\ketbra{\psi_2}{\psi_2} \otimes \ketbra{\psi_2}{\psi_2},
+\end{equation}
+the law of total variance gives exact closed-form Pearson correlations for $A = B$ and $C = D$. Write $\mu_{X,s} = \bra{\psi_s} X \ket{\psi_s}$ and $V_{X,s} = \Var_X(\psi_s)$ ($s \in \{1, 2\}$), with $\bar{\mu}_X = (\mu_{X,1} + \mu_{X,2})/2$ and $\Delta_X = (\mu_{X,2} - \mu_{X,1})/2$. Then $\Cov(X \otimes X) = \Delta_X^2$ and $\sigma_X^2 = \Delta_X^2 + \frac{1}{2}(V_{X,1} + V_{X,2})$. Whenever $V_{X,1} = V_{X,2} =: V_X$ and $\Delta_X \neq 0$,
+\begin{equation}\label{eq:pearson-ratio}
+\mathcal{C}_{XX}(\rho_d) = \frac{\Delta_X^2}{\Delta_X^2 + V_X} = \frac{1}{1 + V_X/\Delta_X^2}.
+\end{equation}
+In particular, $\mathcal{C}_{XX}$ approaches $1$ whenever two wavepackets can be localized simultaneously in $A$ (separation $\Delta_A \gg \sqrt{V_A}$) and in the Fourier basis $C$ (separation $\Delta_C \gg \sqrt{V_C}$). While qubits ($d = 2$) have only two outcomes per basis and no room to separate two localized wavepackets without overlap, higher dimensions $d \ge 3$ break this obstruction immediately.
+
+\subsection{Exact Rational Refutations for \texorpdfstring{$d = 3$ and $d = 4$}{d = 3 and d = 4}}
+
+\paragraph{Dimension $d = 3$.}
+Let $\omega = e^{2\pi i/3}$ and take the unnormalized vectors
+\[
+\ket{\tilde{\psi}_1} = (5, 3\omega^2, \omega)^T, \qquad \ket{\tilde{\psi}_2} = (1, 3, 5)^T,
+\]
+normalized to $\ket{\psi_s} = \ket{\tilde{\psi}_s}/\sqrt{35}$ ($s = 1, 2$). The computational-basis distributions are
+\[
+p_A^{(1)} = \left(\frac{25}{35}, \frac{9}{35}, \frac{1}{35}\right), \qquad p_A^{(2)} = \left(\frac{1}{35}, \frac{9}{35}, \frac{25}{35}\right).
+\]
+Using $(F_3^\dagger)_{k,j} = \frac{1}{\sqrt{3}}\omega^{-jk}$ and $1 + \omega + \omega^2 = 0$, the unnormalized Fourier components of $\ket{\tilde{\psi}_1}$ are $5 + 3\omega^2 + \omega = 4 + 2\omega^2$ ($|\cdot|^2 = 12$) at $k = 0$, $5 + 3\omega + \omega^2 = 4 + 2\omega$ ($|\cdot|^2 = 12$) at $k = 1$, and $5 + 3 + 1 = 9$ ($|\cdot|^2 = 81$) at $k = 2$, while those of $\ket{\tilde{\psi}_2}$ are $9$ ($|\cdot|^2 = 81$) at $k = 0$, $\omega(4 + 2\omega)$ ($|\cdot|^2 = 12$) at $k = 1$, and $\omega^2(4 + 2\omega^2)$ ($|\cdot|^2 = 12$) at $k = 2$. Dividing by $3 \cdot 35 = 105$ yields exact rational Fourier-basis distributions
+\[
+p_C^{(1)} = \left(\frac{4}{35}, \frac{4}{35}, \frac{27}{35}\right), \qquad p_C^{(2)} = \left(\frac{27}{35}, \frac{4}{35}, \frac{4}{35}\right),
+\]
+exhibiting reflection symmetry $p_A^{(2)}(j) = p_A^{(1)}(2 - j)$ and $p_C^{(2)}(k) = p_C^{(1)}(2 - k)$. Consequently, $\mu_{A,1} = 11/35$, $\mu_{A,2} = 59/35$, $\bar{\mu}_A = 1$, $\Delta_A = 24/35$, and
+\[
+\mathbb{E}[A^2] = \frac{1}{2}\left(\frac{9 + 4}{35} + \frac{9 + 100}{35}\right) = \frac{61}{35}, \qquad \sigma_A^2 = \frac{61}{35} - 1 = \frac{26}{35},
+\]
+giving $\CAB(\rho_3) = \frac{(24/35)^2}{26/35} = \frac{288}{455}$. Similarly, $\mu_{C,1} = 58/35$, $\mu_{C,2} = 12/35$, $\bar{\mu}_C = 1$, $\Delta_C = 23/35$, $\mathbb{E}[C^2] = \frac{1}{2}(\frac{4 + 108}{35} + \frac{4 + 16}{35}) = \frac{66}{35}$, and $\sigma_C^2 = \frac{31}{35}$, giving $\CCD(\rho_3) = \frac{(23/35)^2}{31/35} = \frac{529}{1085}$. Therefore
+\[
+\CAB(\rho_3) + \CCD(\rho_3) = \frac{288}{455} + \frac{529}{1085} = \frac{3161}{2821} > 1, \qquad
+\CAB(\rho_3)\,\CCD(\rho_3) = \frac{152352}{493675} > \frac{1}{4},
+\]
+both verified symbolically over $\Q$ in \texttt{verify\_\allowbreak zero\_\allowbreak float.py} and formalized in Lean 4 (\texttt{pearson\_\allowbreak d3\_\allowbreak exact\_\allowbreak refutation}).
+
+\paragraph{Dimension $d = 4$.}
+Take $\ket{\tilde{\psi}_1} = (3, 2, 1, 0)^T$ and $\ket{\tilde{\psi}_2} = (0, -i, -2, 3i)^T$, normalized by $\sqrt{14}$. Then
+\[
+p_A^{(1)} = \left(\frac{9}{14}, \frac{4}{14}, \frac{1}{14}, 0\right), \qquad p_A^{(2)} = \left(0, \frac{1}{14}, \frac{4}{14}, \frac{9}{14}\right),
+\]
+and direct evaluation of $F_4^\dagger$ (with $(-i)^k$) yields
+\[
+p_C^{(1)} = \left(\frac{9}{14}, \frac{1}{7}, \frac{1}{14}, \frac{1}{7}\right), \qquad p_C^{(2)} = \left(\frac{1}{7}, \frac{1}{14}, \frac{1}{7}, \frac{9}{14}\right).
+\]
+Direct exact rational arithmetic yields
+\[
+\CAB(\rho_4) = \frac{225}{301}, \qquad \CCD(\rho_4) = \frac{121}{357},
+\]
+\[
+\CAB(\rho_4) + \CCD(\rho_4) = \frac{16678}{15351} > 1, \qquad \CAB(\rho_4)\,\CCD(\rho_4) = \frac{9075}{35819} > \frac{1}{4},
+\]
+certified in \texttt{verify\_zero\_float.py} and formalized in Lean 4 (\texttt{pearson\_d4\_exact\_refutation}).
+
+\subsection{Fej\'er-Triangle Wavepackets for All \texorpdfstring{$d \ge 5$}{d >= 5} and Analytic Proof for \texorpdfstring{$d \ge 45$}{d >= 45}}
+
+For $d \ge 5$, choose positive integers $L$ (with $2L \le d - 1$) and $k_1 \in \{1, \dots, \lfloor (d-1)/2 \rfloor\}$, set $m := L + 1$, and define the symmetric integer-amplitude Fej\'er-triangle profile
+\begin{equation}\label{eq:fejer-profile}
+r_1(j) := \max(0, m - |j - L|), \qquad j \in \{0, \dots, d-1\},
+\end{equation}
+together with the modulated pair
+\begin{equation}\label{eq:fejer-pair}
+v_1(j) := r_1(j)\,\omega^{j k_1}, \qquad v_2(j) := r_1(d - 1 - j)\,\omega^{j(d - 1 - k_1)},
+\end{equation}
+and normalized states $\ket{\psi_s} = v_s / \|r_1\|_2$. Since $r_1$ is supported on $\{0, \dots, 2L\}$ and symmetric about $L$, standard power-sum identities give the exact norm and $A$-variance (formalized in Lean 4 as \texttt{fejer\_triangle\_var\_bound}):
+\begin{align}\label{eq:fejer-var}
+\|r_1\|_2^2 &= \sum_{t=-L}^{L} (m - |t|)^2 = \frac{m(2m^2 + 1)}{3}, \nonumber \\
+V_A := \Var_A(\psi_1) &= \frac{\sum_{t=-L}^L t^2 (m - |t|)^2}{\|r_1\|_2^2} = \frac{m^4 - 1}{5(2m^2 + 1)} < \frac{m^2}{10}.
+\end{align}
+Moreover, substituting $j' = d - 1 - j$ in $(F_d^\dagger v_2)_k$ yields exact Fourier reflection symmetry:
+\[
+p_C^{(2)}(k) = \frac{1}{d\|r_1\|_2^2}\left|\sum_{j'=0}^{d-1} r_1(j')\,\omega^{-j'((d-1-k) - k_1)}\right|^2 = p_C^{(1)}(d - 1 - k),
+\]
+so $V_{A,1} = V_{A,2} = V_A$, $V_{C,1} = V_{C,2} =: V_C$, $\mu_{A,1} = L$, $\mu_{A,2} = d - 1 - L$, and $\Delta_A = \frac{d-1}{2} - L$.
+
+\paragraph{Range $5 \le d \le 44$.}
+With $L = \min(\lfloor(d-1)/2\rfloor, \max(1, \lfloor\sqrt{d}/2\rfloor))$ and $k_1 = \lfloor d/4 \rfloor$, the Fourier probabilities reduce to a real cosine sum
+\[
+p_C^{(1)}(k) = \frac{1}{d\|r_1\|_2^2}\left(m + 2\sum_{t=1}^{L} (m - t)\cos\!\left(\frac{2\pi t(k - k_1)}{d}\right)\right)^2.
+\]
+Our zero-float script \texttt{verify/verify\_zero\_float.py} evaluates $\CAB$ exactly over $\Q$ and certifies $\CCD$, $\CAB + \CCD$, and $\CAB\CCD$ using pure-$\Q$ interval arithmetic for every integer $d \in \{5, \dots, 44\}$, confirming $\CAB(\rho_d) + \CCD(\rho_d) > 1$ and $\CAB(\rho_d)\CCD(\rho_d) > 1/4$ in all 40 dimensions (selected values appear in Table~\ref{tab:pearson-cert} in Appendix~\ref{app:certs}).
+
+\paragraph{Analytic proof for all $d \ge 45$ and asymptotic ceiling saturation.}
+Now set $L := \lfloor \sqrt{2d} \rfloor$, $m := L + 1$, and $k_1 := \lfloor d/3 \rfloor$ for any $d \ge 45$. Since $d \ge 45$, we have $2L + 1 \le 2\sqrt{2d} + 1 < d - 1$, so $r_1(0) = r_1(2L) = 1$ and $r_1(j) = 0$ for $2L + 1 \le j \le d - 1$.
+
+\emph{Computational basis.} Since $L \le \sqrt{2d}$ and $m \le \sqrt{2d} + 1$, we have $\Delta_A \ge \frac{d-1}{2} - \sqrt{2d} > 0$ and $V_A < m^2/10 \le (\sqrt{2d} + 1)^2/10$. Setting $x = \sqrt{2d} \ge \sqrt{90}$, the ratio
+\[
+\frac{\sqrt{2d} + 1}{\frac{d-1}{2} - \sqrt{2d}} = \frac{4(x + 1)}{x^2 - 4x - 2}
+\]
+has derivative $4(-x^2 - 2x + 2)/(x^2 - 4x - 2)^2 < 0$ for all $x \ge 1$, so it is strictly decreasing for all $d \ge 45$. Hence by \eqref{eq:pearson-ratio},
+\begin{equation}\label{eq:cab-tail}
+\CAB(\rho_d) > \left.\frac{1}{1 + \frac{(\sqrt{2d}+1)^2}{10(\frac{d-1}{2} - \sqrt{2d})^2}}\right|_{d=45} > \frac{93}{100} \qquad (\forall\, d \ge 45),
+\end{equation}
+and $\CAB(\rho_d) = 1 - O(d^{-1})$ as $d \to \infty$.
+
+\emph{Fourier basis via discrete Parseval finite-difference energy.} Consider the cyclic first difference $(\Delta r_1)_j = r_1(j) - r_1((j-1)\bmod d)$ on $\Z/d\Z$. Because $r_1$ ramps up by $+1$ for $j = 0, 1, \dots, L$ ($m$ steps), ramps down by $-1$ for $j = L+1, \dots, 2L+1$ ($m$ steps, with $2L + 1 \le d - 1$), and vanishes identically elsewhere, $\sum_{j=0}^{d-1} |(\Delta r_1)_j|^2 = 2m$. By Parseval's identity for the discrete Fourier transform $F_d^\dagger$, shifting frequency by $k_1$ gives the exact trigonometric energy
+\begin{equation}\label{eq:parseval-energy}
+\sum_{k=0}^{d-1} 4\sin^2\!\left(\frac{\pi(k - k_1)}{d}\right) p_C^{(1)}(k) = \frac{\sum_{j=0}^{d-1}|(\Delta r_1)_j|^2}{\|r_1\|_2^2} = \frac{2m}{m(2m^2 + 1)/3} = \frac{6}{2m^2 + 1}.
+\end{equation}
+Let $d_{\mathrm{cyc}}(k, k_1) := \min(|k - k_1|, d - |k - k_1|) \in [0, d/2]$. We claim that
+\begin{equation}\label{eq:cyclic-linear}
+|k - k_1| \le 2\,d_{\mathrm{cyc}}(k, k_1) \qquad \text{for all } k \in \{0, \dots, d-1\}.
+\end{equation}
+Indeed, if $|k - k_1| \le d/2$ then $d_{\mathrm{cyc}}(k, k_1) = |k - k_1|$ and \eqref{eq:cyclic-linear} is trivial. If $|k - k_1| > d/2$, then since $k_1 = \lfloor d/3 \rfloor \le d/3 < d/2$ we must have $k > k_1$, so $d_{\mathrm{cyc}}(k, k_1) = d - (k - k_1)$ and \eqref{eq:cyclic-linear} is equivalent to $k - k_1 \le \frac{2}{3}d$; this holds because $k \le d - 1$ and $k_1 \ge (d - 2)/3$ give $k - k_1 \le (2d - 1)/3 < \frac{2}{3}d$.
+
+Applying Jordan's inequality $\sin(\pi t) \ge 2|t|$ ($|t| \le 1/2$) to $t = d_{\mathrm{cyc}}(k, k_1)/d$ together with \eqref{eq:cyclic-linear} gives
+\[
+4\sin^2\!\left(\frac{\pi(k - k_1)}{d}\right) \ge \frac{16\,d_{\mathrm{cyc}}(k, k_1)^2}{d^2} \ge \frac{4(k - k_1)^2}{d^2}.
+\]
+Substituting this into \eqref{eq:parseval-energy} and using $m = \lfloor\sqrt{2d}\rfloor + 1 > \sqrt{2d}$ yields
+\begin{equation}\label{eq:ec-bound}
+E_C := \sum_{k=0}^{d-1} (k - k_1)^2\, p_C^{(1)}(k) \le \frac{3d^2}{4m^2 + 2} < \frac{3d}{8}.
+\end{equation}
+Since $E_C = V_C + (\mu_{C,1} - k_1)^2$, both $V_C \le E_C < 3d/8$ and $|\mu_{C,1} - k_1| \le \sqrt{E_C} < \sqrt{3d/8}$ follow. Moreover, $\bar{\mu}_C - k_1 = \frac{d-1}{2} - \lfloor d/3 \rfloor \ge \frac{d-3}{6}$, so for all $d \ge 45$,
+\[
+\Delta_C = (\bar{\mu}_C - k_1) - (\mu_{C,1} - k_1) > \frac{d - 3}{6} - \sqrt{\frac{3d}{8}} \ge 7 - \sqrt{\frac{135}{8}} > 0.
+\]
+Hence by \eqref{eq:pearson-ratio},
+\[
+\CCD(\rho_d) = \frac{\Delta_C^2}{\Delta_C^2 + V_C} > \frac{1}{1 + \left(\frac{\sqrt{d} - 3/\sqrt{d}}{6\sqrt{3/8}} - 1\right)^{-2}}.
+\]
+Because $d \mapsto \sqrt{d} - 3/\sqrt{d}$ is strictly increasing on $(0, \infty)$, this lower bound is strictly increasing for all $d \ge 45$. Evaluating at $d = 45$ (certified in \texttt{verify\_zero\_float.py}) gives $\CCD(\rho_d) > 33/100$, $\CAB(\rho_d) + \CCD(\rho_d) > 5/4 > 1$, and $\CAB(\rho_d)\CCD(\rho_d) > 3/10 > 1/4$ for all $d \ge 45$. Furthermore, since $V_C = O(d)$ and $\Delta_C = \Theta(d)$, we have $\CCD(\rho_d) = 1 - O(d^{-1})$, establishing \eqref{eq:thm3-asymp}. The full-rank perturbation claim follows immediately from continuity of $\CAB$ and $\CCD$ where $\sigma_A, \sigma_B, \sigma_C, \sigma_D > 0$ (verified explicitly at $d = 3$, $\eta = 0.01$ in \texttt{verify/hp\_check.py}). This completes the proof of Theorem~\ref{thm:pearson-refute}.
+
+\section{All-\texorpdfstring{$d \ge 3$}{d >= 3} Conditional-Probability Lower Bound (Theorem~\ref{thm:condprob-lower})}
+
+\subsection{Proof of Theorem~\ref{thm:condprob-lower}(a)}
+
+\begin{proof}
+Let $d \ge 3$ and consider $\rho_d^{\mathrm{lo}}$ in \eqref{eq:thm4-state} with weights $(w_1, w_0) = (3/4, 1/4)$ (or generally $(1-\varepsilon, \varepsilon)$ with $0 < \varepsilon < 1$). The computational-basis distributions of the component pure states are
+\[
+p_A^{(1)} = \Bigl(0, 0, \tfrac{1}{d-2}, \dots, \tfrac{1}{d-2}\Bigr), \quad p_B^{(1)} = p_A^{(0)} = \Bigl(\tfrac{1}{2}, \tfrac{1}{2}, 0, \dots, 0\Bigr), \quad p_B^{(0)} = \Bigl(\tfrac{1}{d}, \dots, \tfrac{1}{d}\Bigr).
+\]
+Hence Bob's $B$-marginal is strictly positive everywhere: $p(b_j) = w_1/2 + w_0/d$ for $j \in \{0, 1\}$, and $p(b_j) = w_0/d > 0$ for $2 \le j \le d-1$. Because $p_A^{(1)}(j) p_B^{(1)}(j) = 0$ for all $j$ and $p_A^{(0)}(j) = 0$ for $j \ge 2$, only $j \in \{0, 1\}$ contribute to $\SAB$:
+\[
+\SAB(\rho_d^{\mathrm{lo}}) = 2 \cdot \frac{w_0 \cdot \frac{1}{2} \cdot \frac{1}{d}}{w_1 \cdot \frac{1}{2} + w_0 \cdot \frac{1}{d}} = \frac{2 w_0}{w_1 d + 2 w_0}.
+\]
+In the Fourier basis $C, D$:
+\begin{itemize}
+\item $\ket{\beta_0} = \ket{\tilde{0}}$ has $p_D^{(0)}(0) = 1$ and $p_D^{(0)}(k) = 0$ for $k \ge 1$;
+\item $\ket{\beta_1} = \ket{\alpha_0} = (\ket{0} - \ket{1})/\sqrt{2}$ has $p_D^{(1)}(k) = p_C^{(0)}(k) = \frac{|1 - \omega^{-k}|^2}{2d}$, which vanishes at $k = 0$ and is strictly positive for every $1 \le k \le d - 1$;
+\item $\ket{\alpha_1} = \frac{1}{\sqrt{d-2}}\sum_{j=2}^{d-1}\ket{j}$ satisfies $p_C^{(1)}(0) = \frac{(d-2)^2}{d(d-2)} = \frac{d-2}{d}$.
+\end{itemize}
+Thus Bob's $D$-marginal is strictly positive for every $k \in \{0, \dots, d-1\}$. At $k = 0$, $p_D^{(1)}(0) = 0$ and $p_C^{(0)}(0) = 0$, so $p(c_0 | d_0) = 0$. For $1 \le k \le d - 1$, $p_D^{(0)}(k) = 0$ and $p_D^{(1)}(k) > 0$, so $p(c_k | d_k) = p_C^{(1)}(k)$ identically. Summing over $k = 1, \dots, d - 1$ gives
+\[
+\SCD(\rho_d^{\mathrm{lo}}) = \sum_{k=1}^{d-1} p_C^{(1)}(k) = 1 - p_C^{(1)}(0) = \frac{2}{d}.
+\]
+Setting $(w_1, w_0) = (3/4, 1/4)$ gives $\SAB + \SCD = \frac{2}{3d + 2} + \frac{2}{d}$, which is strictly decreasing in $d$ and equals $28/33 < 1$ at $d = 3$ (formalized for all $d \ge 3$ in Lean 4 as \texttt{condprob\_\allowbreak lower\_\allowbreak all\_\allowbreak d\_\allowbreak refutation}). Taking $(w_1, w_0) = (1 - \varepsilon, \varepsilon)$ yields $\lim_{\varepsilon \to 0^+}(\SAB + \SCD) = 2/d$. Finally, at $d = 3$ with general $\ket{\alpha_1} \in \C^3$, the same calculation gives $\lim_{\varepsilon \to 0^+}(\SAB + \SCD) = (1 - |\braket{2}{\alpha_1}|^2) + (1 - |\braket{\tilde{0}}{\alpha_1}|^2) = 2 - \bra{\alpha_1}(\ketbra{2}{2} + \ketbra{\tilde{0}}{\tilde{0}})\ket{\alpha_1}$, whose minimum is $2 - (1 + |\braket{2}{\tilde{0}}|) = 1 - 1/\sqrt{3}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:condprob-lower}(b): Exact Prime/Composite Zero Dichotomy}
+
+\begin{proof}
+\emph{Composite $d = ab$ ($a, b \ge 2$).} For $r \in \Z/b\Z$ and $s \in \Z/a\Z$, define the normalized shifted Dirac-comb state
+\[
+\ket{\psi_{r,s}} := \frac{1}{\sqrt{a}} \sum_{u=0}^{a-1} e^{2\pi i s u / a} \ket{r + u b}.
+\]
+Its computational support is the residue class $\supp_A(\psi_{r,s}) = \{r + ub : 0 \le u \le a-1\}$ (size $a$). Computing its Fourier transform gives
+\[
+(F_d^\dagger \psi_{r,s})_k = \frac{1}{\sqrt{a^2 b}} \omega^{-rk} \sum_{u=0}^{a-1} e^{2\pi i u(s - k)/a} = \begin{cases} \frac{1}{\sqrt{b}}\,\omega^{-rk}, & k \equiv s \pmod{a}, \\ 0, & \text{otherwise}, \end{cases}
+\]
+so its Fourier support is $\supp_C(\psi_{r,s}) = \{s + va : 0 \le v \le b-1\}$ (size $b$). Set $K := \max(a, b)$ and form the uniform separable mixture
+\[
+\rho_{a,b}^{(0)} := \frac{1}{K} \sum_{t=0}^{K-1} \ketbra{\psi_{(t+1)\bmod b,\, (t+1)\bmod a}}{\psi_{(t+1)\bmod b,\, (t+1)\bmod a}} \otimes \ketbra{\psi_{t\bmod b,\, t\bmod a}}{\psi_{t\bmod b,\, t\bmod a}}.
+\]
+As $t$ runs over $0, \dots, K-1$, $t \bmod b$ covers all of $\Z/b\Z$ and $t \bmod a$ covers all of $\Z/a\Z$, so Bob's supports cover every $j \in \{0, \dots, d-1\}$ and every $k \in \{0, \dots, d-1\}$, making all Bob marginals $p(b_j), p(d_k)$ strictly positive. Yet in every term $t$, since $b \ge 2$ and $a \ge 2$, $(t+1)\bmod b \neq t\bmod b$ and $(t+1)\bmod a \neq t\bmod a$, so $\supp_A \cap \supp_B = \emptyset$ and $\supp_C \cap \supp_D = \emptyset$. Therefore $p(a_j, b_j) = 0$ and $p(c_k, d_k) = 0$ for all $j, k$, giving exact $\SAB(\rho_{a,b}^{(0)}) + \SCD(\rho_{a,b}^{(0)}) = 0$.
+
+\emph{Prime $d = p$.} Suppose toward a contradiction that a separable state $\rho = \sum_r w_r \ketbra{\alpha_r}{\alpha_r} \otimes \ketbra{\beta_r}{\beta_r}$ ($w_r > 0$, using pure-state decomposition of each local factor) has strictly positive Bob marginals and satisfies $\SAB(\rho) + \SCD(\rho) = 0$. Since every summand $p(a_j, b_j)/p(b_j)$ and $p(c_k, d_k)/p(d_k)$ is nonnegative, every pure product term $r$ must satisfy $p_A^{(r)}(j) p_B^{(r)}(j) = 0$ for all $j$ and $p_C^{(r)}(k) p_D^{(r)}(k) = 0$ for all $k$. Thus for any single term $r$,
+\[
+|\supp_A(\alpha_r)| + |\supp_B(\beta_r)| \le p \qquad \text{and} \qquad |\supp_C(\alpha_r)| + |\supp_D(\beta_r)| \le p.
+\]
+On the other hand, by Tao's uncertainty principle for the cyclic group $\Z/p\Z$ of prime order \cite{Tao2005}, every nonzero vector $\ket{\phi} \in \C^p$ satisfies $|\supp(\phi)| + |\supp(F_p^\dagger \phi)| \ge p + 1$. Applying Tao's bound to $\ket{\alpha_r}$ and $\ket{\beta_r}$ gives
+\[
+|\supp_A(\alpha_r)| + |\supp_C(\alpha_r)| \ge p + 1, \qquad |\supp_B(\beta_r)| + |\supp_D(\beta_r)| \ge p + 1.
+\]
+Adding the two lower bounds yields $2p + 2$, whereas adding the two disjointness upper bounds yields at most $2p$, a contradiction (formalized in Lean 4 as \texttt{tao\_prime\_no\_zero\_obstruction}).
+\end{proof}
+
+\section{All-\texorpdfstring{$d \ge 4$}{d >= 4} Conditional-Probability Upper Bound (Theorem~\ref{thm:condprob-upper})}
+
+\subsection{Three-Scale Hierarchical Cascade and Exact Spectral Reduction}
+
+Let $d \ge 4$. For any $\varepsilon > 0$ and any pair of normalized Alice trial vectors $\ket{\alpha_0}, \ket{\alpha_1} \in \C^d$, define the unnormalized separable operator
+\begin{align}\label{eq:three-scale}
+\tilde{\rho}_d(\varepsilon) &:= \frac{1}{2}\ketbra{\alpha_0}{\alpha_0} \otimes \ketbra{\beta_0}{\beta_0} + \frac{1}{2}\ketbra{\alpha_1}{\alpha_1} \otimes \ketbra{\beta_1}{\beta_1} \nonumber \\
+&\quad + \varepsilon\,\ketbra{0}{0} \otimes \ketbra{\tilde{0}}{\tilde{0}} + \varepsilon^2 \sum_{k=3}^{d-1} \ketbra{\tilde{k}}{\tilde{k}} \otimes \ketbra{\tilde{k}}{\tilde{k}},
+\end{align}
+where $\ket{\beta_0} := (\ket{\tilde{0}} - \ket{\tilde{2}})/\sqrt{2}$ and $\ket{\beta_1} := (\ket{\tilde{0}} - \ket{\tilde{1}})/\sqrt{2}$, and let $\rho_d(\varepsilon) := \tilde{\rho}_d(\varepsilon)/\Tr(\tilde{\rho}_d(\varepsilon)) \in \Ssep(\C^d \otimes \C^d)$. (Scaling $\tilde{\rho}_d(\varepsilon)$ by a positive constant does not affect conditional probabilities.)
+
+\begin{lemma}[Exact $\varepsilon \to 0^+$ Spectral Limit]\label{lem:three-scale-limit}
+For every $d \ge 4$, every $\varepsilon > 0$, and all unit vectors $\ket{\alpha_0}, \ket{\alpha_1} \in \C^d$, the separable state $\rho_d(\varepsilon)$ has strictly positive Bob marginals $p(b_j) > 0$ and $p(d_k) > 0$ for all $j, k \in \{0, \dots, d-1\}$, and satisfies
+\begin{equation}\label{eq:three-scale-lim}
+\lim_{\varepsilon \to 0^+} \bigl(\SAB(\rho_d(\varepsilon)) + \SCD(\rho_d(\varepsilon))\bigr) = (d - 2) + \bra{\alpha_0} M_0 \ket{\alpha_0} + \bra{\alpha_1} M_1 \ket{\alpha_1},
+\end{equation}
+where $M_0$ and $M_1$ are the $d \times d$ Hermitian operators
+\begin{equation}\label{eq:M0-M1}
+M_0 := D_0 + \frac{1}{2}\ketbra{\tilde{0}}{\tilde{0}} + \ketbra{\tilde{2}}{\tilde{2}}, \qquad
+M_1 := D_1 + \frac{1}{2}\ketbra{\tilde{0}}{\tilde{0}} + \ketbra{\tilde{1}}{\tilde{1}},
+\end{equation}
+with diagonal matrices $D_s = \mathrm{diag}(w_{B,s}(0), \dots, w_{B,s}(d-1))$ given by $w_{B,0}(0) = w_{B,1}(0) = 0$ and, for $1 \le j \le d - 1$,
+\begin{equation}\label{eq:wB}
+w_{B,0}(j) := \frac{4\cos^2(\pi j/d)}{1 + 4\cos^2(\pi j/d)} = 1 - w_{B,1}(j), \quad
+w_{B,1}(j) := \frac{1}{1 + 4\cos^2(\pi j/d)} = \frac{1}{3 + 2\cos(2\pi j/d)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\ket{\tilde{0}}$ has uniform computational distribution $1/d$, the $\varepsilon$-term ensures $p(b_j) > 0$ for all $j$. In the Fourier basis, $p_D^{(0)} = \frac{1}{2}(\delta_{k,0} + \delta_{k,2})$ and $p_D^{(1)} = \frac{1}{2}(\delta_{k,0} + \delta_{k,1})$, while the $\varepsilon^2$-sum supplies weight $\varepsilon^2$ on every $3 \le k \le d - 1$; hence $p(d_k) > 0$ for all $k$.
+
+In the computational basis, $\braket{j}{\beta_0} = \frac{1}{\sqrt{2d}}(1 - \omega^{2j})$ and $\braket{j}{\beta_1} = \frac{1}{\sqrt{2d}}(1 - \omega^{j})$ give
+\[
+p_B^{(0)}(j) = \frac{2\sin^2(2\pi j/d)}{d}, \qquad p_B^{(1)}(j) = \frac{2\sin^2(\pi j/d)}{d}.
+\]
+At $j = 0$, $p_B^{(0)}(0) = p_B^{(1)}(0) = 0$, while the $\varepsilon$-term $\ketbra{0}{0} \otimes \ketbra{\tilde{0}}{\tilde{0}}$ contributes $\varepsilon/d$ to both numerator and denominator (with $O(\varepsilon^2)$ corrections from the $\varepsilon^2$-sum), so $p(a_0 | b_0) \to 1$ as $\varepsilon \to 0^+$. For $1 \le j \le d - 1$, $\sin(\pi j/d) > 0$, so $p_B^{(0)}(j) + p_B^{(1)}(j) > 0$ and the common factor $\frac{2}{d}\sin^2(\pi j/d)$ cancels:
+\[
+\frac{p_B^{(0)}(j)}{p_B^{(0)}(j) + p_B^{(1)}(j)} = \frac{4\cos^2(\pi j/d)}{1 + 4\cos^2(\pi j/d)} = w_{B,0}(j), \qquad
+\frac{p_B^{(1)}(j)}{p_B^{(0)}(j) + p_B^{(1)}(j)} = w_{B,1}(j).
+\]
+Thus $\lim_{\varepsilon \to 0^+} \SAB(\rho_d(\varepsilon)) = 1 + \bra{\alpha_0} D_0 \ket{\alpha_0} + \bra{\alpha_1} D_1 \ket{\alpha_1}$.
+
+In the Fourier basis: at $k = 0$, $p(c_0 | d_0) = \frac{\frac{1}{4} p_C^{(0)}(0) + \frac{1}{4} p_C^{(1)}(0) + \varepsilon/d}{\frac{1}{2} + \varepsilon} \to \frac{1}{2}p_C^{(0)}(0) + \frac{1}{2}p_C^{(1)}(0)$; at $k = 1$, only $\ket{\beta_1}$ is supported on $\ket{\tilde{1}}$, so $p(c_1 | d_1) = p_C^{(1)}(1)$; at $k = 2$, only $\ket{\beta_0}$ is supported on $\ket{\tilde{2}}$, so $p(c_2 | d_2) = p_C^{(0)}(2)$; and for $3 \le k \le d - 1$, only the $\varepsilon^2$-term $\ketbra{\tilde{k}}{\tilde{k}}^{\otimes 2}$ is supported on $\ket{\tilde{k}}$, so $p(c_k | d_k) = 1$, contributing $d - 3$. Summing $\lim_{\varepsilon \to 0^+} \SAB$ and $\lim_{\varepsilon \to 0^+} \SCD$ yields \eqref{eq:three-scale-lim}.
+\end{proof}
+
+\subsection{Certification for \texorpdfstring{$4 \le d \le 14$}{4 <= d <= 14} and Golden-Ratio Analytic Proof for All \texorpdfstring{$d \ge 15$}{d >= 15}}
+
+\paragraph{Range $4 \le d \le 14$.}
+For each $d \in \{4, \dots, 14\}$, we choose the explicit finite-$\varepsilon$ state $\rho_d(10^{-4})$ with explicit four-step power-iteration Alice vectors
+\[
+\ket{\alpha_0} = \frac{M_0^4 \ket{\tilde{2}}}{\|M_0^4 \ket{\tilde{2}}\|_2}, \qquad
+\ket{\alpha_1} = \frac{M_1^4 \ket{\tilde{1}}}{\|M_1^4 \ket{\tilde{1}}\|_2}.
+\]
+Using pure-$\Q$ interval arithmetic, \texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py} certifies $\SAB(\rho_d(10^{-4})) + \SCD(\rho_d(10^{-4})) > d + 1$ for every $4 \le d \le 14$ (all 11 certified values are tabulated in Table~\ref{tab:condprob-upper-cert} in Appendix~\ref{app:certs}).
+
+\paragraph{Golden-Ratio analytic proof for all $d \ge 15$.}
+By Lemma~\ref{lem:three-scale-limit}, to establish \eqref{eq:thm5-viol} for all sufficiently small $\varepsilon > 0$ it suffices to prove $\lambda_{\max}(M_0) + \lambda_{\max}(M_1) > 3$ for every $d \ge 15$.
+
+\begin{lemma}[Golden-Ratio Discrete Poisson Moments]\label{lem:golden-poisson}
+Let $r := -\phi^{-2} = -(3 - \sqrt{5})/2 \in (-1, 0)$. For every integer $d \ge 1$,
+\begin{align}\label{eq:s1-s2}
+s_1(d) &:= \frac{1}{d}\sum_{j=0}^{d-1} \frac{1}{3 + 2\cos(2\pi j/d)} = \frac{1}{\sqrt{5}}\frac{1 + r^d}{1 - r^d}, \\
+s_2(d) &:= \frac{1}{d}\sum_{j=0}^{d-1} \frac{1}{(3 + 2\cos(2\pi j/d))^2} = \frac{3}{5\sqrt{5}}\frac{1 + r^d}{1 - r^d} + \frac{2d\, r^d}{5(1 - r^d)^2}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For any real $a > 2$, let $r(a) := (\sqrt{a^2 - 4} - a)/2 \in (-1, 0)$, so $r(a) + r(a)^{-1} = -a$ and $r(a) - r(a)^{-1} = \sqrt{a^2 - 4}$. Then $(1 - r e^{i\theta})(1 - r e^{-i\theta}) = -r(a + 2\cos\theta)$, and expanding the absolutely convergent Laurent series gives
+\[
+\frac{1}{a + 2\cos\theta} = \frac{1}{\sqrt{a^2 - 4}} \cdot \frac{1 - r^2}{(1 - r e^{i\theta})(1 - r e^{-i\theta})} = \frac{1}{\sqrt{a^2 - 4}} \sum_{n=-\infty}^{\infty} r^{|n|} e^{in\theta}.
+\]
+Averaging over $\theta = 2\pi j/d$ ($j = 0, \dots, d-1$) selects the multiples $n = qd$ ($q \in \Z$), where $|qd| = |q|d$ so $r^{|qd|} = (r^d)^{|q|}$ for every parity of $d$:
+\[
+s_1(d; a) := \frac{1}{d}\sum_{j=0}^{d-1}\frac{1}{a + 2\cos(2\pi j/d)} = \frac{1}{\sqrt{a^2 - 4}}\left(1 + 2\sum_{q=1}^{\infty}(r^d)^q\right) = \frac{1}{\sqrt{a^2 - 4}}\frac{1 + r^d}{1 - r^d}.
+\]
+Setting $a = 3$ gives $s_1(d)$. Differentiating with respect to $a$ using $r'(a) = -r(a)/\sqrt{a^2 - 4}$ gives
+\[
+-\frac{\partial}{\partial a} s_1(d; a) = \frac{a}{(a^2 - 4)^{3/2}}\frac{1 + r^d}{1 - r^d} + \frac{2d\,r^d}{(a^2 - 4)(1 - r^d)^2},
+\]
+and evaluating at $a = 3$ yields $s_2(d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:condprob-upper}(a) for all $d \ge 15$]
+For $s \in \{0, 1\}$ with $k_0 = 2$ and $k_1 = 1$, drop the positive semidefinite rank-1 term $\frac{1}{2}\ketbra{\tilde{0}}{\tilde{0}}$ to obtain $M_s \succeq D_s + \ketbra{\tilde{k}_s}{\tilde{k}_s}$. Let $\ket{e_1} := \ket{\tilde{k}_s}$, whose computational probabilities are uniformly $1/d$, and put
+\[
+\bar{w}_s := \bra{e_1} D_s \ket{e_1} = \frac{1}{d}\sum_{j=0}^{d-1} w_{B,s}(j), \qquad
+V_s := \|(D_s - \bar{w}_s I)\ket{e_1}\|_2^2 = \frac{1}{d}\sum_{j=0}^{d-1}\bigl(w_{B,s}(j) - \bar{w}_s\bigr)^2 > 0.
+\]
+Let $\ket{e_2} := (D_s - \bar{w}_s I)\ket{e_1}/\sqrt{V_s}$, so $\{\ket{e_1}, \ket{e_2}\}$ is orthonormal. Because $D_s \succeq 0$, the compression of $D_s + \ketbra{\tilde{k}_s}{\tilde{k}_s}$ onto $\mathrm{span}\{\ket{e_1}, \ket{e_2}\}$ satisfies
+\[
+H_s = \begin{pmatrix} a_s & \sqrt{V_s} \\ \sqrt{V_s} & \bra{e_2} D_s \ket{e_2} \end{pmatrix} \succeq \begin{pmatrix} a_s & \sqrt{V_s} \\ \sqrt{V_s} & 0 \end{pmatrix}, \qquad a_s := 1 + \bar{w}_s.
+\]
+Hence by the Rayleigh-Ritz variational principle,
+\begin{equation}\label{eq:rayleigh-2x2}
+\lambda_{\max}(M_s) \ge \frac{a_s + \sqrt{a_s^2 + 4 V_s}}{2} = a_s + \frac{2 V_s}{a_s + \sqrt{a_s^2 + 4 V_s}}.
+\end{equation}
+
+Subtracting the $j = 0$ term ($1/5$ in $s_1(d)$ and $1/25$ in $s_2(d)$) from Lemma~\ref{lem:golden-poisson} gives exact moments:
+\[
+\bar{w}_1 = s_1(d) - \frac{1}{5d}, \qquad \bar{w}_0 = 1 - \frac{1}{d} - \bar{w}_1, \qquad V_1 = s_2(d) - \frac{1}{25d} - \bar{w}_1^2,
+\]
+and using $w_{B,0}(j) = 1 - w_{B,1}(j)$ for $1 \le j \le d-1$ with $w_{B,0}(0) = w_{B,1}(0) = 0$ yields the exact variance difference
+\[
+V_0 - V_1 = \frac{1}{d}\left(1 - \frac{1}{d} - 2\bar{w}_1\right).
+\]
+For every $d \ge 15$, $|r| = (3 - \sqrt{5})/2 < 0.382$, so $|r^d| \le |r|^{15} < 10^{-6}$ and $d |r|^d$ is strictly decreasing in $d \ge 15$ because $\frac{16}{15}|r| < 1$. Interval evaluation over the entire tail $d \ge 15$ (certified in \texttt{verify/verify\_zero\_float.py} using $1/d \in [0, 1/15]$) proves uniformly for all $d \ge 15$:
+\begin{enumerate}
+\item $1 - \frac{1}{d} - 2\bar{w}_1 > 0$, hence $V_0 > V_1$ and $V_0 + V_1 > 2 V_1 > 0.131315 > \frac{13}{100}$;
+\item $a_0 < \frac{8}{5}$, $a_1 < \frac{3}{2}$, $V_0, V_1 < \frac{3}{25}$, and $a_s^2 + 4 V_s < (\frac{7}{2} - a_s)^2$, so $a_s + \sqrt{a_s^2 + 4 V_s} < \frac{7}{2}$ for $s \in \{0, 1\}$.
+\end{enumerate}
+Substituting $a_s + \sqrt{a_s^2 + 4 V_s} < 7/2$ into \eqref{eq:rayleigh-2x2} and summing over $s = 0, 1$ (using $\bar{w}_0 + \bar{w}_1 = 1 - 1/d$) yields
+\[
+\lambda_{\max}(M_0) + \lambda_{\max}(M_1) \ge 3 - \frac{1}{d} + \frac{4}{7}(V_0 + V_1) > 3 + \frac{4}{7}\cdot\frac{13}{100} - \frac{1}{d} \ge 3 + \frac{13}{175} - \frac{1}{15} = 3 + \frac{4}{525} > 3
+\]
+for every $d \ge 15$ (with the final cleared-denominator inequality formalized in Lean 4 as \texttt{golden\_ratio\_rayleigh\_tail}). By Lemma~\ref{lem:three-scale-limit}, choosing $\ket{\alpha_s}$ as a top eigenvector of $M_s$ yields $\SAB(\rho_d(\varepsilon)) + \SCD(\rho_d(\varepsilon)) > d + 1$ for all sufficiently small $\varepsilon > 0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:condprob-upper}(b): Composite Dirac-Comb Flag Projection}
+
+\begin{proof}
+Let $d = ab$ with $a, b \ge 2$, and let $\ket{\psi_{\mathrm{comb}}} := \frac{1}{\sqrt{a}}\sum_{u=0}^{a-1}\ket{ub}$. Its computational and Fourier supports are
+\[
+S_B := \{ub : 0 \le u \le a - 1\} \;\;(|S_B| = a), \qquad S_D := \{va : 0 \le v \le b - 1\} \;\;(|S_D| = b),
+\]
+with uniform probabilities $1/a$ on $S_B$ and $1/b$ on $S_D$. Let $Z_B := \{0, \dots, d-1\} \setminus S_B$ ($|Z_B| = d - a$) and $Z_D := \{0, \dots, d-1\} \setminus S_D$ ($|Z_D| = d - b$). Partition $Z_D = Z_{D,\mathrm{last}} \sqcup U_D$, where
+\[
+Z_{D,\mathrm{last}} := \{1, 2, \dots, a - 1\} \;\;(|Z_{D,\mathrm{last}}| = a - 1), \qquad U_D := Z_D \setminus Z_{D,\mathrm{last}}.
+\]
+Then $|U_D| = (d - b) - (a - 1) = d + 1 - a - b = (a - 1)(b - 1) \ge 1$ (formalized as \texttt{composite\_flag\_excess\_pos}).
+
+For every $j \in Z_B$, construct an explicit Bob vector $\ket{\beta_j} := \ket{j} + \sum_{u=0}^{a-1} c_u^{(j)} \ket{ub}$ supported on $S_B \cup \{j\}$ (with $\braket{j}{\beta_j} = 1$) by defining the $a$-point inverse DFT coefficients $(c_0^{(j)}, \dots, c_{a-1}^{(j)})$ via their $\Z/a\Z$-Fourier transform (with $\zeta_a = e^{2\pi i/a} = \omega^b$):
+\[
+\hat{c}_0^{(j)} := 0, \qquad \hat{c}_r^{(j)} := -\omega^{-jr} \quad (r = 1, \dots, a - 1).
+\]
+For any $k = qa + r$ ($0 \le q \le b - 1$, $0 \le r \le a - 1$), since $\omega^{-ubk} = \zeta_a^{-ur}$,
+\[
+\sqrt{d}\,\braket{\tilde{k}}{\beta_j} = \omega^{-jk} + \sum_{u=0}^{a-1} c_u^{(j)} \zeta_a^{-ur} = \omega^{-jk} + \hat{c}_r^{(j)}.
+\]
+Therefore:
+\begin{enumerate}
+\item for every $k \in Z_{D,\mathrm{last}}$ ($q = 0$, $1 \le r \le a - 1$), $\sqrt{d}\,\braket{\tilde{k}}{\beta_j} = \omega^{-jr} - \omega^{-jr} = 0$, so $\supp_D(\beta_j) \subseteq S_D \cup U_D$;
+\item for every $k \in U_D$ ($1 \le q \le b - 1$, $1 \le r \le a - 1$), $\sqrt{d}\,\braket{\tilde{k}}{\beta_j} = \omega^{-jr}(e^{-2\pi i j q/b} - 1)$. In particular, for $j = 1 \in Z_B$ (since $b \ge 2$), $0 < q/b < 1$ implies $e^{-2\pi i q/b} \neq 1$, so $\braket{\tilde{k}}{\beta_1} \neq 0$ for every $k \in U_D$.
+\end{enumerate}
+Normalize $\ket{\hat{\beta}_j} := \ket{\beta_j}/\|\beta_j\|_2$, let $\tilde{P}_{U_D} := \sum_{k \in U_D}\ketbra{\tilde{k}}{\tilde{k}}$, and let $\ket{\alpha_1}$ be a normalized top eigenvector of $\ketbra{1}{1} + \tilde{P}_{U_D}$. Because $\|\tilde{P}_{U_D}\ket{1}\|_2^2 = \sum_{k \in U_D}|\braket{\tilde{k}}{1}|^2 = |U_D|/d = (1 - 1/a)(1 - 1/b)$, the top eigenvalue is
+\[
+\lambda_{\max}\bigl(\ketbra{1}{1} + \tilde{P}_{U_D}\bigr) = 1 + \sqrt{\left(1 - \frac{1}{a}\right)\left(1 - \frac{1}{b}\right)}.
+\]
+Now form the four-scale unnormalized separable cascade (for $\varepsilon > 0$):
+\begin{align}\label{eq:flag-state}
+\tilde{\rho}_{a,b}^{\mathrm{flag}}(\varepsilon)
+&:= \ketbra{\psi_{\mathrm{comb}}}{\psi_{\mathrm{comb}}}^{\otimes 2}
++ \varepsilon\,\ketbra{\alpha_1}{\alpha_1} \otimes \ketbra{\hat{\beta}_1}{\hat{\beta}_1} \nonumber \\
+&\quad + \varepsilon^2 \sum_{j \in Z_B \setminus \{1\}} \ketbra{j}{j} \otimes \ketbra{\hat{\beta}_j}{\hat{\beta}_j}
++ \varepsilon^3 \sum_{k=1}^{a-1} \ketbra{\tilde{k}}{\tilde{k}} \otimes \ketbra{\tilde{k}}{\tilde{k}}.
+\end{align}
+All Bob marginals are strictly positive for every $\varepsilon > 0$. As $\varepsilon \to 0^+$:
+\begin{itemize}
+\item Scale $0$ ($O(1)$) dominates $S_B$ (contributing $a \cdot \frac{1}{a} = 1$) and $S_D$ (contributing $b \cdot \frac{1}{b} = 1$);
+\item Scale $1$ ($O(\varepsilon)$) dominates the single new computational outcome $j = 1$ and every Fourier outcome $k \in U_D$ (since $\braket{1}{\hat{\beta}_1} \neq 0$ and $\braket{\tilde{k}}{\hat{\beta}_1} \neq 0$ for all $k \in U_D$), contributing $\bra{\alpha_1}(\ketbra{1}{1} + \tilde{P}_{U_D})\ket{\alpha_1} = 1 + \sqrt{(1 - 1/a)(1 - 1/b)}$;
+\item Scale $2$ ($O(\varepsilon^2)$) dominates each remaining $j \in Z_B \setminus \{1\}$ individually (contributing $|Z_B| - 1 = d - a - 1$) while leaving $Z_{D,\mathrm{last}}$ completely untouched;
+\item Scale $3$ ($O(\varepsilon^3)$) dominates each $k \in Z_{D,\mathrm{last}}$ individually (contributing $a - 1$) while contributing $O(\varepsilon) \to 0$ on $B$.
+\end{itemize}
+Summing all four scales yields
+\begin{align*}
+\lim_{\varepsilon \to 0^+} \bigl(\SAB(\rho_{a,b}^{\mathrm{flag}}(\varepsilon)) + \SCD(\rho_{a,b}^{\mathrm{flag}}(\varepsilon))\bigr)
+&= 2 + 1 + \sqrt{\left(1 - \frac{1}{a}\right)\left(1 - \frac{1}{b}\right)} + (d - a - 1) + (a - 1) \\
+&= d + 1 + \sqrt{\left(1 - \frac{1}{a}\right)\left(1 - \frac{1}{b}\right)},
+\end{align*}
+proving \eqref{eq:thm5-flag}. For $d = 4$, an equivalent four-term exact-$\Q$ realization (with $Z_{D,\mathrm{last}} = \{3\}$) at $\varepsilon = 10^{-4}$ is certified in \texttt{verify/verify\_zero\_float.py} (details in Appendix~\ref{app:certs}).
+\end{proof}
+
+\begin{remark}[Open Status of the Two-Qutrit Upper Bound $\SAB + \SCD \le 4$]\label{rem:d3-open}
+Conjecture (S) of \cite{MacconeBrussMacchiavello2015} is already refuted at $d = 3$ on the lower bound ($\SAB + \SCD \le 28/33 < 1$ in Theorem~\ref{thm:condprob-lower}) and at every $d \ge 4$ on both bounds (Theorems~\ref{thm:condprob-lower} and \ref{thm:condprob-upper}). However, the isolated upper-bound question whether $\SAB(\rho) + \SCD(\rho) \le 4$ holds for all separable two-qutrit states $\rho \in \Ssep(\C^3 \otimes \C^3)$ remains open. Exploratory numerical searches (60 multi-start Powell optimizations and $10^4$ exact-eigenvalue cascade trials) did not find any separable two-qutrit state exceeding $4$, which is consistent with the absence of composite Dirac combs at prime $d = 3$ and the fact that the three-scale construction \eqref{eq:three-scale} leaves no $k \ge 3$ terms at $d = 3$. We emphasize that these numerical trials are exploratory only and do not constitute a proof of $\SAB + \SCD \le 4$ at $d = 3$.
+\end{remark}
+
+\section{Verification Architecture and Reproducibility}
+
+To ensure full auditability and guard against floating-point, algebraic, or logical errors, every computational and symbolic component of this work is verified across four independent layers in the accompanying open-source MIT repository.\footnote{\url{https://github.com/lluiseriksson/maccone-bruss-macchiavello-resolution}} Table~\ref{tab:verif-coverage} specifies the exact coverage of each verification layer.
+
+\begin{table}[ht]
+\centering
+\caption{Exact coverage of the four independent verification layers. Each layer tests a distinct set of mathematical artifacts without overlapping claims.}
+\label{tab:verif-coverage}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{9.8cm}@{}}
+\toprule
+Layer & Tool / Standard & Exact Claims and Entries Verified \\
+\midrule
+Layer 1 & \texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py} (AST $(0,0,0)$: no \texttt{float}, \texttt{math}, \texttt{numpy}; exact $\Q$ and rational intervals) & Exact rational checks for Theorems~\ref{thm:qubit-pearson} and \ref{thm:qubit-condprob}; exact-$\Q$ Pearson refutations at $d = 3, 4$; rational interval certificates for Theorem~\ref{thm:pearson-refute} ($5 \le d \le 44$ and $d = 45$ analytic tail boundary); exact formula ($3 \le d \le 100$), direct interval checks ($3 \le d \le 12$), composite zero-support combinatorics, and $1 - 1/\sqrt{3}$ for Theorem~\ref{thm:condprob-lower}; finite-$\varepsilon = 10^{-4}$ interval certificates for Theorem~\ref{thm:condprob-upper} ($4 \le d \le 14$), Golden-Ratio tail bounds ($d \ge 15$), and exact-$\Q$ $d = 4$ flag realization. \\
+\addlinespace
+Layer 2 & \texttt{verify/\allowbreak hp\_\allowbreak check.py} (55-digit \texttt{mpmath}) & Independent complex $d \times d$ Fourier-matrix recomputation of certified entries in Theorems~\ref{thm:pearson-refute}, \ref{thm:condprob-lower}, and \ref{thm:condprob-upper}; asymptotic Pearson examples at $d = 50, 100$; full-rank depolarized perturbations $(1 - \eta)\rho + \eta I/d^2$ (Pearson $d = 3$ at $\eta = 10^{-2}$; CondProb upper $d = 4, 5$ at $\eta = 10^{-10}$); cross-validation against Layer 1 JSON intervals. \\
+\addlinespace
+Layer 3 & \texttt{tests/\allowbreak test\_\allowbreak adversarial.py} (\texttt{pytest -W error}) & AST $(0,0,0)$ compliance check; 200 random separable two-qubit checks; entangled Bell, Werner, and singlet negative controls (violating Theorems~\ref{thm:qubit-pearson} and \ref{thm:qubit-condprob}); explicit density-matrix separability checks; Tao prime obstruction checks; Layer 1/Layer 2 parity checks. \\
+\addlinespace
+Layer 4 & \texttt{lean/\allowbreak MacconeResolution.lean} + \texttt{AuditAxioms.lean} (Lean 4.36.0, pure \texttt{Init}, \texttt{-DwarningAsError=true}) & 12 cleared-denominator integer theorems covering core inequalities and SOS identities of Theorems~\ref{thm:qubit-pearson} to \ref{thm:condprob-upper}, proved with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and standard Lean 4 axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (empty axiom set for 2 ground-arithmetic refutations; \texttt{[propext, Quot.sound]} for 10 quantified theorems; zero \texttt{Classical.choice}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{MacconeBrussMacchiavello2015}
+L.~Maccone, D.~Bruss, and C.~Macchiavello,
+\emph{Complementarity and correlations},
+Phys.\ Rev.\ Lett.\ \textbf{114}, 130401 (2015); arXiv:1408.6851.
+
+\bibitem{MaassenUffink1988}
+H.~Maassen and J.~B.~M.~Uffink,
+\emph{Generalized entropic uncertainty relations},
+Phys.\ Rev.\ Lett.\ \textbf{60}, 1103 (1988).
+
+\bibitem{SanchezRuiz1995}
+J.~S\'anchez-Ruiz,
+\emph{Improved bounds in the entropic uncertainty and certainty relations for complementary observables},
+Phys.\ Lett.\ A \textbf{201}, 125 (1995).
+
+\bibitem{Tao2005}
+T.~Tao,
+\emph{An uncertainty principle for cyclic groups of prime order},
+Math.\ Res.\ Lett.\ \textbf{12}, 121 (2005).
+
+\bibitem{SpenglerHuberBrierleyAdaktylosHiesmayr2012}
+C.~Spengler, M.~Huber, S.~Brierley, T.~Adaktylos, and B.~C.~Hiesmayr,
+\emph{Entanglement detection via mutually unbiased bases},
+Phys.\ Rev.\ A \textbf{86}, 022311 (2012).
+
+\bibitem{HofmannTakeuchi2003}
+H.~F.~Hofmann and S.~Takeuchi,
+\emph{Violation of local uncertainty relations as a signature of entanglement},
+Phys.\ Rev.\ A \textbf{68}, 032103 (2003).
+
+\bibitem{GuhneToth2009}
+O.~G\"uhne and G.~T\'oth,
+\emph{Entanglement detection},
+Phys.\ Rep.\ \textbf{474}, 1 (2009).
+
+\end{thebibliography}
+
+\appendix
+
+\section{Self-Contained Certificate Data and Formal Lean 4 Inventory}\label{app:certs}
+
+All numerical entries in Tables~\ref{tab:pearson-cert} and \ref{tab:condprob-upper-cert} are reproduced verbatim from the JSON outputs of \texttt{verify/verify\_zero\_float.py} (Layer 1) and \texttt{verify/hp\_check.py} (Layer 2), with exact provenance specified per row.
+
+\subsection{Theorem~\ref{thm:pearson-refute}: Exact and Certified Pearson Refutations}
+
+For $d = 3$ ($\ket{\tilde{\psi}_1} = (5, 3\omega^2, \omega)^T$, $\ket{\tilde{\psi}_2} = (1, 3, 5)^T$) and $d = 4$ ($\ket{\tilde{\psi}_1} = (3, 2, 1, 0)^T$, $\ket{\tilde{\psi}_2} = (0, -i, -2, 3i)^T$), Layer 1 verifies the exact rational values $\CAB(\rho_3) = 288/455$, $\CCD(\rho_3) = 529/1085$, $\CAB(\rho_3) + \CCD(\rho_3) = 3161/2821$, $\CAB(\rho_3)\CCD(\rho_3) = 152352/493675$, and $\CAB(\rho_4) = 225/301$, $\CCD(\rho_4) = 121/357$, $\CAB(\rho_4) + \CCD(\rho_4) = 16678/15351$, $\CAB(\rho_4)\CCD(\rho_4) = 9075/35819$. At $d = 3$ with depolarizing noise $\eta = 0.01$, Layer 2 gives $\CAB + \CCD = 1.11115944444\dots$ and $\CAB\CCD = 0.303527793583\dots$.
+
+Table~\ref{tab:pearson-cert} records exact and certified values for representative dimensions in $3 \le d \le 44$ (verified in both Layer 1 and Layer 2; all 40 integers $5 \le d \le 44$ are certified in \texttt{verify/\allowbreak certified\_\allowbreak constants.json}), together with asymptotic examples $d = 50, 100$ computed directly in Layer 2 using the analytic rule $L = \lfloor\sqrt{2d}\rfloor$, $k_1 = \lfloor d/3 \rfloor$.
+
+\begin{table}[ht]
+\centering
+\caption{Certified Pearson refutation values for Theorem~\ref{thm:pearson-refute}. Rows $d = 3, 4$ are exact over $\Q$ (Layer 1); rows $d = 5, 6, 8, 10, 12, 20, 44$ show rigorous Layer 1 rational interval lower bounds (matching Layer 2 to all displayed digits); rows $d = 50, 100$ are 55-digit Layer 2 evaluations of the analytic $d \ge 45$ wavepacket family.}
+\label{tab:pearson-cert}
+\small
+\begin{tabular}{@{}rccccl@{}}
+\toprule
+$d$ & $(L, k_1)$ & $\CAB$ & $\CCD$ & $\CAB + \CCD$ & $\CAB\CCD$ \\
+\midrule
+3 & exact $\Q$ & $0.6329670330$ & $0.4875576037$ & $1.1205246367$ & $0.3086078898$ \\
+4 & exact $\Q$ & $0.7475083056$ & $0.3389355742$ & $1.0864438799$ & $0.2533571568$ \\
+5 & $(1, 1)$ & $0.7500000000$ & $0.6469175952$ & $1.3969175952$ & $0.4851881964$ \\
+6 & $(1, 1)$ & $0.8709677419$ & $0.6336633663$ & $1.5046311083$ & $0.5519003513$ \\
+8 & $(1, 2)$ & $0.9493670886$ & $0.5992467611$ & $1.5486138497$ & $0.5689051530$ \\
+10 & $(1, 2)$ & $0.9735099338$ & $0.5921685221$ & $1.5656784559$ & $0.5764819387$ \\
+12 & $(1, 3)$ & $0.9838056680$ & $0.6035353704$ & $1.5873410384$ & $0.5937615182$ \\
+20 & $(2, 5)$ & $0.9852500576$ & $0.8364923901$ & $1.8217424477$ & $0.8241541755$ \\
+44 & $(3, 11)$ & $0.9955047266$ & $0.9040851783$ & $1.8995899049$ & $0.9000210683$ \\
+\midrule
+50 & $(10, 16)$ & $0.9457965984$ & $0.9775535600$ & $1.9233501584$ & $0.9245668318$ \\
+100 & $(14, 33)$ & $0.9824981108$ & $0.9871955183$ & $1.9696936292$ & $0.9699177318$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem~\ref{thm:condprob-upper}: Certified Finite-\texorpdfstring{$\varepsilon$}{eps} Upper-Bound Refutations (\texorpdfstring{$4 \le d \le 14$}{4 <= d <= 14}) and \texorpdfstring{$d = 4$}{d = 4} Exact Flag}
+
+Table~\ref{tab:condprob-upper-cert} lists the complete Layer 1 rational interval lower bounds for all 11 small dimensions $4 \le d \le 14$ using the three-scale state \eqref{eq:three-scale} at $\varepsilon = 10^{-4}$ with $\ket{\alpha_0} \propto M_0^4\ket{\tilde{2}}$ and $\ket{\alpha_1} \propto M_1^4\ket{\tilde{1}}$. In addition, Layer 2 certifies full-rank depolarized perturbations $(1 - \eta)\rho_d(10^{-4}) + \eta I/d^2$ at $\eta = 10^{-10}$, obtaining $\SAB + \SCD = 5.11938722549\dots > 5$ at $d = 4$ and $\SAB + \SCD = 6.00795593369\dots > 6$ at $d = 5$. For the analytic tail $d \ge 15$, Layer 1 certifies $V_0 + V_1 \ge 0.13131509 > 13/100$ uniformly for all $d \ge 15$.
+
+\begin{table}[ht]
+\centering
+\caption{Complete Layer 1 rational interval lower bounds for Theorem~\ref{thm:condprob-upper}(a) over $4 \le d \le 14$ at $\varepsilon = 10^{-4}$ (all agreeing with 55-digit Layer 2 checks to every displayed digit).}
+\label{tab:condprob-upper-cert}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$d$ & $\SAB$ (lo) & $\SCD$ (lo) & $\SAB + \SCD$ (lo) & Excess over $d + 1$ \\
+\midrule
+4 & $2.36685738$ & $2.75440110$ & $5.12125849$ & $+0.12125849$ \\
+5 & $2.15960800$ & $3.85154266$ & $6.01115067$ & $+0.01115067$ \\
+6 & $2.29256012$ & $4.80305925$ & $7.09561937$ & $+0.09561937$ \\
+7 & $2.23058114$ & $5.84194332$ & $8.07252446$ & $+0.07252446$ \\
+8 & $2.27530279$ & $6.82606043$ & $9.10136322$ & $+0.10136322$ \\
+9 & $2.25759624$ & $7.84101259$ & $10.09860883$ & $+0.09860883$ \\
+10 & $2.27299083$ & $8.83725518$ & $11.11024602$ & $+0.11024602$ \\
+11 & $2.26930468$ & $9.84302539$ & $12.11233007$ & $+0.11233007$ \\
+12 & $2.27508124$ & $10.84300908$ & $13.11809032$ & $+0.11809032$ \\
+13 & $2.27526406$ & $11.84557359$ & $14.12083765$ & $+0.12083765$ \\
+14 & $2.27789867$ & $12.84642076$ & $15.12431943$ & $+0.12431943$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit $d = 4$ rational Dirac-comb flag certificate.}
+At $d = 4$, take the unnormalized separable mixture $\sum_{r=0}^3 \varepsilon^r \ketbra{\alpha_r}{\alpha_r} \otimes \ketbra{\beta_r}{\beta_r}$ at $\varepsilon = 10^{-4}$ with
+\begin{align*}
+\ket{\alpha_0} &= \ket{\beta_0} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{2}), &
+\ket{\alpha_1} &= \frac{1}{2\sqrt{3}}(-i, 3, i, -1)^T, &
+\ket{\beta_1} &= \frac{1}{\sqrt{2}}(\ket{0} + i\ket{1}), \\
+\ket{\alpha_2} &= \ket{3}, &
+\ket{\beta_2} &= \frac{1}{\sqrt{2}}(\ket{0} - i\ket{3}), &
+\ket{\alpha_3} &= \ket{\beta_3} = \ket{\tilde{3}}.
+\end{align*}
+All computational and Fourier outcome probabilities of these four product states are exact rational numbers: $p_A^{(0)} = p_B^{(0)} = p_C^{(0)} = p_D^{(0)} = (\frac{1}{2}, 0, \frac{1}{2}, 0)$; $p_A^{(1)} = p_C^{(1)} = (\frac{1}{12}, \frac{3}{4}, \frac{1}{12}, \frac{1}{12})$; $p_B^{(1)} = (\frac{1}{2}, \frac{1}{2}, 0, 0)$, $p_D^{(1)} = (\frac{1}{4}, \frac{1}{2}, \frac{1}{4}, 0)$; $p_A^{(2)} = (0, 0, 0, 1)$, $p_B^{(2)} = (\frac{1}{2}, 0, 0, \frac{1}{2})$, $p_C^{(2)} = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4})$, $p_D^{(2)} = (\frac{1}{4}, \frac{1}{2}, \frac{1}{4}, 0)$; and $p_A^{(3)} = p_B^{(3)} = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4})$, $p_C^{(3)} = p_D^{(3)} = (0, 0, 0, 1)$. Layer 1 evaluates the exact rational sum at $\varepsilon = 10^{-4}$ as $\SAB + \SCD = N_4 / D_4 = 5.4998291698\dots > 5.49 > 5$, where
+\begin{align*}
+N_4 &= 78243262681932787278258112467230998586150759337779, \\
+D_4 &= 14226489635658677867715642672889280020445288915556,
+\end{align*}
+approaching $11/2$ as $\varepsilon \to 0^+$.
+
+\subsection{Lean 4.36.0 Formalization Inventory}
+
+The module \texttt{lean/MacconeResolution.lean} builds cleanly under Lean 4.36.0 with pure \texttt{Init} imports and \texttt{-DwarningAsError=true}, using a self-contained constructive polynomial normalizer over $\Z$. Auditing all 12 exported theorems via \texttt{lean/AuditAxioms.lean} confirms zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}; their exact axiom footprints are listed in Table~\ref{tab:lean-inventory}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete Lean 4.36.0 theorem inventory and exact \texttt{\#print axioms} footprints audited in \texttt{lean/AuditAxioms.lean}.}
+\label{tab:lean-inventory}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean Theorem Name & Paper Result & Axioms Used \\
+\midrule
+\texttt{qubit\_pearson\_denom\_bound} & Theorem~\ref{thm:qubit-pearson} & \texttt{[propext, Quot.sound]} \\
+\texttt{qubit\_pearson\_cauchy\_schwarz\_3} & Theorem~\ref{thm:qubit-pearson} & \texttt{[propext, Quot.sound]} \\
+\texttt{qubit\_condprob\_identity\_2d} & Theorem~\ref{thm:qubit-condprob} & \texttt{[propext, Quot.sound]} \\
+\texttt{qubit\_condprob\_identity\_3d} & Theorem~\ref{thm:qubit-condprob} & \texttt{[propext, Quot.sound]} \\
+\texttt{qubit\_condprob\_positivity\_3d} & Theorem~\ref{thm:qubit-condprob} & \texttt{[propext, Quot.sound]} \\
+\texttt{pearson\_d3\_exact\_refutation} & Theorem~\ref{thm:pearson-refute}(a) & \texttt{[]} \\
+\texttt{pearson\_d4\_exact\_refutation} & Theorem~\ref{thm:pearson-refute}(a) & \texttt{[]} \\
+\texttt{fejer\_triangle\_var\_bound} & Theorem~\ref{thm:pearson-refute}(b,c) & \texttt{[propext, Quot.sound]} \\
+\texttt{condprob\_lower\_all\_d\_refutation} & Theorem~\ref{thm:condprob-lower}(a) & \texttt{[propext, Quot.sound]} \\
+\texttt{tao\_prime\_no\_zero\_obstruction} & Theorem~\ref{thm:condprob-lower}(b) & \texttt{[propext, Quot.sound]} \\
+\texttt{golden\_ratio\_rayleigh\_tail} & Theorem~\ref{thm:condprob-upper}(a) & \texttt{[propext, Quot.sound]} \\
+\texttt{composite\_flag\_excess\_pos} & Theorem~\ref{thm:condprob-upper}(b) & \texttt{[propext, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
