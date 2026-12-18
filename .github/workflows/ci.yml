@@ -38,10 +38,14 @@ jobs:
           lake env lean AuditAxioms.lean > /tmp/axioms.txt
           cat /tmp/axioms.txt
           python3 - <<'PY'
+          import re
           with open("MacconeResolution.lean", "r", encoding="utf-8") as f:
               src = f.read()
+          # Strip block comments /- ... -/ and line comments -- ... before scanning code
+          code = re.sub(r"/-[\s\S]*?-/", "", src)
+          code = re.sub(r"--[^\n]*", "", code)
           for bad in ["sorry", "admit", "native_decide", "axiom "]:
-              assert bad not in src, f"Forbidden token {bad!r} found in MacconeResolution.lean"
+              assert bad not in code, f"Forbidden token {bad!r} found in Lean code"
           with open("/tmp/axioms.txt", "r", encoding="utf-8") as f:
               ax = f.read()
           for bad in ["sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"]:
